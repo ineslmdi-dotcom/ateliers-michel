@@ -113,6 +113,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--or)}
 .done-c .id{display:inline-block;margin:8px 0;padding:6px 12px;border-radius:8px;background:var(--or-soft);color:var(--or-d);font-weight:800;letter-spacing:.5px}
 .done-c p{color:var(--mut);margin:6px 0}
 .done-c .send{margin-top:16px}
+.rdv{display:flex;gap:10px;align-items:flex-start;background:#EAF2FB;border:1px solid #B8D3F0;border-left:4px solid #1E6FBF;border-radius:var(--r);padding:12px 14px;margin-bottom:14px;font-size:14px}
+.rdv[hidden]{display:none}
+.rdv b{display:block}
+.rdv small{color:var(--mut)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -127,6 +131,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--or)}
 
 <main>
 <form id="f" novalidate autocomplete="on">
+
+  <!-- Bandeau affiché quand le formulaire est ouvert depuis le rappel agenda -->
+  <div class="rdv" id="rdv" hidden role="status"><span aria-hidden="true">📅</span><div><b id="rdv-t">Relevé lié à un rendez-vous de l'agenda</b><small id="rdv-s">Coordonnées pré-remplies depuis l'agenda : vérifiez-les avant l'envoi.</small></div></div>
 
   <!-- ========== BLOC 1 ========== -->
   <section class="card" aria-labelledby="t1">
@@ -339,6 +346,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--or)}
     TIMEOUT_MS: 90000,       // envoi en 4G : on laisse le temps
     SOURCE: 'webapp-releve-chantier-v1'
   };
+
+  /* Rendez-vous agenda : renseigné quand le formulaire est ouvert depuis le rappel
+     « Faire le relevé » (paramètres d'URL ajoutés par le workflow « Suivi RDV → devis »). */
+  var RDV = { event_id: '', date: '', titre: '' };
+  var QS = {};
+  try { new URLSearchParams(window.location.search).forEach(function (v, k) { QS[k] = String(v).slice(0, 300); }); } catch (e) { QS = {}; }
 
   var OPTIONS = {
     type_batiment: [
@@ -843,7 +856,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--or)}
       grue: manut.some(function (m) { return /grue/i.test(m); }) ? 'true' : 'false',
       notes: notes,
       nb_photos: String(photos.length),
-      memo_vocal_present: audioBlob ? 'true' : 'false'
+      memo_vocal_present: audioBlob ? 'true' : 'false',
+      rdv_event_id: RDV.event_id,
+      rdv_date: RDV.date
     };
 
     // Structure compatible avec le nœud « Préparer le dossier » du workflow actuel
@@ -864,7 +879,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--or)}
         Notes_Complementaires: (notes ? notes + '\n\n' : '') + synthese
       },
       Logistique: { Nb_Poseurs: Number(flat.nb_poseurs), Heures_MO_Estimees: heures === '' ? null : Number(heures), Manutention: manut },
-      Pieces_Jointes: { Nombre_Photos: photos.length, Note_Vocale_Presente: !!audioBlob }
+      Pieces_Jointes: { Nombre_Photos: photos.length, Note_Vocale_Presente: !!audioBlob },
+      RDV: { Event_ID: RDV.event_id, Date: RDV.date, Titre: RDV.titre }
     };
 
     Object.keys(flat).forEach(function (k) { fd.append(k, flat[k]); });
@@ -956,6 +972,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--or)}
     clearAudio();
     $$('[data-field]').forEach(function (f) { clearErr(f.firstElementChild || f); });
     dirty = false;
+    clearRdv();
     $('#done').hidden = true;
     window.scrollTo(0, 0);
   }
@@ -965,10 +982,32 @@ input:focus,select:focus,textarea:focus{border-color:var(--or)}
     if (dirty && !sending) { e.preventDefault(); e.returnValue = ''; }
   });
 
+  /* ---------- Pré-remplissage depuis le rappel agenda ---------- */
+  function clearRdv() {
+    RDV = { event_id: '', date: '', titre: '' };
+    $('#rdv').hidden = true;
+    if (window.history && history.replaceState) history.replaceState(null, '', window.location.pathname);
+  }
+  function prefill() {
+    var set = function (sel, v) { if (v && !$(sel).value) $(sel).value = v; };
+    set('#nom', (QS.nom || '').toUpperCase());
+    set('#prenom', QS.prenom);
+    set('#telephone', QS.tel);
+    set('#email', (QS.email || '').toLowerCase());
+    set('#adresse', QS.adresse);
+    if (/^[A-Za-z0-9_\-@.]{3,200}$/.test(QS.event_id || '')) {
+      RDV = { event_id: QS.event_id, date: /^\d{4}-\d{2}-\d{2}/.test(QS.rdv_date || '') ? QS.rdv_date.slice(0, 10) : '', titre: QS.titre || '' };
+      var d = RDV.date ? RDV.date.split('-').reverse().join('/') : '';
+      $('#rdv-t').textContent = 'Relevé lié au rendez-vous' + (d ? ' du ' + d : '') + (RDV.titre ? ' · ' + RDV.titre : '');
+      $('#rdv').hidden = false;
+    }
+  }
+
   /* ---------- Init ---------- */
   addRow();
   renderPhotos();
   onCouleur();
+  prefill();
   updateSummary();
 })();
 </script>
