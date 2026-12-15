@@ -2,13 +2,41 @@
 
 ## Installer l'agent (jury, testeurs)
 
-**[⬇ Télécharger le kit d'installation](https://ineslmdi-dotcom.github.io/ateliers-michel/kit-jury-ateliers-michel-v3.zip)**
+**[⬇ Télécharger le kit d'installation v4](https://ineslmdi-dotcom.github.io/ateliers-michel/kit-jury-ateliers-michel-v4.zip)**
 
 1. Dézippez le fichier téléchargé.
 2. Ouvrez **`1-INSTALLER.html`** dans votre navigateur (double-clic) et suivez la page : aucune commande, aucun code.
 
 Durée : environ 30 minutes, dont 15 pour créer des comptes gratuits (n8n, Google AI Studio, OpenRouteService, Airtable, PDF.co). Toutes les données sont fictives.
 
-## Formulaire de relevé de chantier
+L'installeur fabrique **deux workflows n8n** :
 
-Version en ligne : https://ineslmdi-dotcom.github.io/ateliers-michel/
+| Workflow | Rôle |
+|---|---|
+| Agent de pré-devis (V1.1) | Relevé de chantier → fiche « prêt-à-saisir » validée par le commercial → devis Airtable → PDF et brouillon d'e-mail. |
+| Rappels agenda (suivi RDV) | 8 h 30 et 18 h en semaine : liste des visites chantier passées sans devis, avec bouton « Faire le relevé » (formulaire pré-rempli) et « Pas de devis à faire ». |
+
+## Rappels agenda (nouveau, V1.1)
+
+Après le déploiement, c'est l'agenda qui déclenche l'action : le commercial n'a pas à penser à ouvrir l'outil.
+
+- **Convention dans Google Agenda** : un agenda dédié « Visites chantier » (conseillé), des rendez-vous titrés `Visite chantier — Prénom Nom`, l'adresse du chantier dans « Lieu », le téléphone et l'e-mail du client dans la description.
+- **Lien exact** : le bouton « Faire le relevé » ouvre le formulaire avec l'identifiant du rendez-vous. Le devis créé dans Airtable le garde (champs `ID événement agenda` et `Date RDV`), et la table `Suivi RDV` note « Relevé reçu », « Fiche rejetée » ou « Pas de devis à faire ».
+- **États dans le rappel** : 🔴 aucun relevé · 🟠 relevé reçu, fiche à valider · 🟡 devis créé, pas encore envoyé. Les devis envoyés, signés ou refusés n'apparaissent plus.
+- L'agent n'écrit qu'au commercial, jamais au client. Le classement des rendez-vous est fait par du code, sans IA.
+
+## Formulaires de relevé de chantier
+
+| Page | Envoie vers |
+|---|---|
+| https://ineslmdi-dotcom.github.io/ateliers-michel/ | L'instance n8n de l'équipe (démo). |
+| https://ineslmdi-dotcom.github.io/ateliers-michel/releve-chantier.html?n8n=https://votre-espace.app.n8n.cloud | Votre propre n8n (installation jury). Utilisé par les rappels agenda. |
+
+Les deux formulaires se pré-remplissent depuis les paramètres d'URL envoyés par le rappel (`nom`, `prenom`, `tel`, `email`, `adresse`, `event_id`, `rdv_date`, `titre`).
+
+## Versions du kit
+
+| Kit | Contenu |
+|---|---|
+| [v4](https://ineslmdi-dotcom.github.io/ateliers-michel/kit-jury-ateliers-michel-v4.zip) (15/12/2026) | Agent V1.1 + rappels agenda, formulaire pré-rempli, table `Suivi RDV`. |
+| [v3](https://ineslmdi-dotcom.github.io/ateliers-michel/kit-jury-ateliers-michel-v3.zip) (20/11/2026) | Agent V1 seul. |
