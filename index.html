@@ -3,909 +3,919 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#222221">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
-<title>Relevé chantier — Les Ateliers Michel</title>
+<title>Nouveau devis — Les Ateliers Michel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#222221; --or:#F27C00; --or-d:#C96600; --or-soft:#FDEEDD; --line:#E3E1DC; --mut:#6B6B6B;
-  --bg:#F4F4F2; --card:#fff; --ok:#1A7F37; --err:#C62828; --warn:#9A5B00; --r:12px;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
+:root{--ink:#222221;--or:#F27C00;--or-d:#C96600;--or-soft:#FDEEDD;--line:#E7E5E0;--mut:#6B6B6B;--bg:#F6F5F2;--card:#fff;--ok:#1A7F37;--ok-soft:#E6F4EA;--err:#C62828;--err-soft:#FDECEC;--warn:#9A5B00;--warn-soft:#FFF4E0;--r:14px}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
-.hd{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;border-bottom:3px solid var(--or);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
-.brand{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto}
-.logo{width:40px;height:40px;border-radius:8px;background:var(--or);display:grid;place-items:center;font-weight:800;letter-spacing:.5px}
-.brand b{display:block;font-size:15px;letter-spacing:.6px;text-transform:uppercase}
-.brand span{font-size:13px;color:#CFCFCF}
-main{max-width:720px;margin:0 auto;padding:14px 12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px 6px;margin-bottom:14px}
-.card h2{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 4px}
-.card .sub{margin:0 0 14px 38px;color:var(--mut);font-size:13px}
-.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--or-soft);color:var(--or-d);display:grid;place-items:center;font-size:14px;font-weight:800}
-.f{margin-bottom:16px}
-.f>label,.lbl{display:block;font-weight:650;font-size:14px;margin-bottom:6px}
-.f>label em,.lbl em{color:var(--or-d);font-style:normal}
-.f i{font-style:normal;font-weight:400;color:var(--mut)}
-.hint{margin:6px 0 0;font-size:12.5px;color:var(--mut)}
-input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{
-  width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:11px 12px;outline:none;-webkit-appearance:none;appearance:none}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
-textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--or)}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;font-size:14px}
+.logo i{width:32px;height:32px;border-radius:8px;background:var(--or);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;background:#F1EFEA;color:var(--mut)}
+.pill .d{width:7px;height:7px;border-radius:50%;background:#B9B6AE}
+.pill.on .d{background:var(--ok)}.pill.off .d{background:var(--err)}
+main{max-width:880px;margin:0 auto;padding:18px 14px 40px}
+.date{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}
+h1{font-size:30px;line-height:1.1;margin:6px 0 4px;letter-spacing:-.5px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;margin:6px 0 20px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(6,1fr)}}
+.steps button{border:0;background:none;text-align:left;padding:6px 0 9px;border-bottom:3px solid var(--line);font-weight:700;font-size:14px;color:var(--mut);cursor:pointer}
+.steps button b{color:var(--or-d);margin-right:6px;font-weight:800}
+.steps button.on{color:var(--ink);border-bottom-color:var(--or)}
+.steps button.passed{border-bottom-color:#F4B571}
+.steps button:disabled{cursor:not-allowed;opacity:.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin-bottom:14px}
+.card h2{font-size:19px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h3{font-size:15px;margin:16px 0 8px}
+.card p.d{color:var(--mut);margin:0 0 12px;font-size:14px}
+.badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px;background:#F1EFEA;color:var(--mut);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}.badge.or{background:var(--or-soft);color:var(--or-d)}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#FBFAF8}
+.box-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px}
+.box-h small{font-weight:500;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;text-align:center}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.dark.rec{background:#B71C1C;border-color:#B71C1C}
+.btn.pri{background:var(--or);border-color:var(--or);color:#fff;font-size:16px}
+.btn.pri:active{background:var(--or-d)}
+.btn.ghost{background:none;border-color:transparent;color:var(--or-d)}
+.btn.danger{color:var(--err);border-color:#F2C9C9}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.w{width:100%}
+.dot{width:11px;height:11px;border-radius:50%;background:#E53935;display:inline-block}
+.rec .dot{background:#fff;animation:p 1s infinite}@keyframes p{50%{opacity:.25}}
+.mini{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.f{margin:0 0 14px}
+.f>label,.lbl{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.f i,.lbl i{font-style:normal;font-weight:400;color:var(--mut)}
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{width:100%;min-height:46px;border:1px solid #DAD7D0;border-radius:10px;background:#fff;padding:10px 12px;outline:none;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(242,124,0,.15)}
 [aria-invalid=true]{border-color:var(--err)!important}
-.adr-box{position:relative}
-.adr-list{position:absolute;left:0;right:0;top:100%;z-index:30;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1.5px solid var(--or);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.adr-list li{padding:10px 10px;border-radius:8px;cursor:pointer;font-size:14.5px}
-.adr-list li small{display:block;color:var(--mut);font-size:12px}
-.adr-list li:hover,.adr-list li.on{background:var(--or-soft)}
-.adr-ok{margin:6px 0 0;font-size:12.5px;color:var(--ok);font-weight:600}
-.err{display:none;margin:6px 0 0;color:var(--err);font-size:13px;font-weight:600}
-.has-err>.err,.has-err .err.on{display:block}
-.warn{margin:6px 0 0;color:var(--warn);font-size:13px}
-.g2{display:grid;gap:0 12px}
-@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.chips.sm{grid-template-columns:repeat(3,1fr)}
-@media(min-width:560px){.chips.sm{grid-template-columns:repeat(6,1fr)}}
-.chips.seg{grid-template-columns:repeat(4,1fr)}
-.chips.seg2{grid-template-columns:repeat(2,1fr)}
-.chips.seg2 .chip{justify-content:center}
-.chip{position:relative;display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .12s,background .12s}
-.chips.sm .chip,.chips.seg .chip{justify-content:center;text-align:center;padding:10px 6px}
-.chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.chip .cl{display:flex;flex-direction:column;line-height:1.25}
-.chip b{font-size:14.5px;font-weight:650}
-.chip small{font-size:12px;color:var(--mut)}
-.chip .ic{font-size:18px}
-.chip .sw{flex:none;width:26px;height:26px;border-radius:6px;border:1px solid rgba(0,0,0,.18)}
-.chip.on{border-color:var(--or);background:var(--or-soft)}
-.chip.on b{color:var(--ink)}
-.chip.on::after{content:"✓";position:absolute;top:4px;right:8px;font-size:12px;font-weight:800;color:var(--or-d)}
-.chip:focus-within{outline:3px solid rgba(242,124,0,.35);outline-offset:1px}
-.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
-.switch b{font-size:14.5px}.switch small{display:block;font-size:12px;color:var(--mut)}
-.switch input{position:absolute;opacity:0;width:1px;height:1px}
-.tg{flex:none;width:50px;height:30px;border-radius:15px;background:#CFCDC7;position:relative;transition:background .15s}
-.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
-.switch input:checked+.tg{background:var(--or)}
-.switch input:checked+.tg::after{transform:translateX(20px)}
-.switch:focus-within{outline:3px solid rgba(242,124,0,.35)}
-.ouv{border:1.5px solid var(--line);border-radius:10px;padding:12px 12px 2px;margin-bottom:10px;background:#FBFBFA}
-.ouv-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.ouv-h b{font-size:14px;color:var(--or-d);text-transform:uppercase;letter-spacing:.5px}
-.ouv .f{margin-bottom:10px}
-.g3{display:grid;grid-template-columns:1fr 1fr 74px;gap:8px}
-.x{border:0;background:none;width:40px;height:40px;border-radius:8px;color:var(--mut);font-size:18px;cursor:pointer}
-.x:hover{background:#EEE}
-.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:10px;border:1.5px dashed var(--or);background:#fff;color:var(--or-d);font-weight:700;cursor:pointer;width:100%}
-.btn2[disabled]{opacity:.45;cursor:not-allowed}
-.box{border:1.5px solid var(--line);border-radius:10px;padding:12px;margin-bottom:16px}
-.box-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:650;font-size:14px}
-.rec{width:100%;min-height:52px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
-.rec .dot{width:12px;height:12px;border-radius:50%;background:#E53935}
-.rec.on{background:#B71C1C}.rec.on .dot{background:#fff;animation:p 1s infinite}
-@keyframes p{50%{opacity:.25}}
-.rec[disabled]{opacity:.5;cursor:not-allowed}
-.audio{display:flex;align-items:center;gap:8px;margin-top:10px}
-.audio audio{flex:1;min-width:0;height:40px}
-.timer{font-variant-numeric:tabular-nums;color:var(--mut)}
-.ph-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:var(--err);font-size:12.5px;font-weight:600;margin:5px 0 0}
+.grid2{display:grid;gap:0 12px}@media(min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 12px;border:1px solid #DAD7D0;border-radius:10px;background:#fff;cursor:pointer;font-weight:600;font-size:14px}
+.chk input{width:20px;height:20px;accent-color:var(--or);flex:none;margin:0}
+.chk small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.chk.inline{min-height:0;border:0;padding:4px 0;background:none}
+.adr{position:relative}
+.adr ul{position:absolute;left:0;right:0;top:100%;z-index:30;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid var(--or);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.adr li{padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.adr li small{display:block;color:var(--mut);font-size:12px}
+.adr li:hover,.adr li.on{background:var(--or-soft)}
+.ok-t{color:var(--ok);font-size:12.5px;font-weight:600;margin:5px 0 0}
 .ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .ph{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#EEE;border:1px solid var(--line)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph .x{position:absolute;top:4px;right:4px;width:30px;height:30px;background:rgba(0,0,0,.6);color:#fff;font-size:14px}
-.ph.empty{display:grid;place-items:center;color:#AAA;font-size:12px;border-style:dashed}
+.ph .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:6px;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.audio{display:flex;align-items:center;gap:8px;margin-top:10px}.audio audio{flex:1;min-width:0;height:38px}
+.x{border:0;background:none;width:36px;height:36px;border-radius:8px;color:var(--mut);font-size:16px;cursor:pointer}
 .file-in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-.bar-in{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
-.sum{font-size:12.5px;color:var(--mut);text-align:center}
-.send{width:100%;min-height:54px;border:0;border-radius:12px;background:var(--or);color:#fff;font-weight:800;font-size:16.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
-.send:active{background:var(--or-d)}
-.send[disabled]{opacity:.7;cursor:progress}
-.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite}
+.steps-list{margin:0 0 14px;padding:0;list-style:none;color:var(--mut);font-size:14px}
+.steps-list li{margin-bottom:4px}
+.actions{display:grid;gap:8px;margin-top:6px}
+.actions.row{grid-template-columns:1fr 1fr}
+.ouv{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#FBFAF8}
+.ouv-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ouv-h b{font-size:15px}
+.std{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.prix{font-weight:700;font-size:14px;margin:8px 0 0}
+.warnbox{background:var(--warn-soft);border:1px solid #F2D39A;color:#6B4300;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+.ia{background:#F3F0FB;border:1px solid #D9CFF3;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.ia ul{margin:6px 0 0;padding-left:18px}
+.sum{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.sum .tt{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:8px}
+.sum .tt b{font-size:24px}
+.sum .tt span{color:var(--mut);font-weight:600;font-size:13px}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;font-size:14px}
+.sum dt{color:var(--ink)}.sum dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sum .tot{font-weight:800;border-top:1px solid var(--line);padding-top:8px}
+.sum .foot{color:var(--mut);font-size:12.5px;margin-top:10px}
+.alerts{background:var(--warn-soft);border:1px solid #F2D39A;border-radius:12px;padding:12px 14px;margin:10px 0}
+.alerts b{display:block;margin-bottom:4px;color:#6B4300}
+.alerts ul{margin:0;padding-left:18px;font-size:13.5px}
+.vers{font-size:12px;font-weight:700;color:var(--mut)}
+.recap-o{border-top:1px solid var(--line);padding:10px 0}
+.recap-o b{display:block}
+.recap-o span{color:var(--mut);font-size:13.5px}
+.devis{font-size:14px}
+.devis .lg{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #EFEDE8}
+.devis .lg span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.devis .lg.b{font-weight:800;border-bottom:0}
+.devis h3{margin:16px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--or-d)}
+.devis p{margin:4px 0;color:#444}
+.spec{color:var(--mut);font-size:12px;text-align:center;margin-top:10px}
+.done{background:var(--ok-soft);border:1px solid #BFE3C9;border-radius:12px;padding:14px;margin:12px 0}
+.done b{font-size:16px}
+.spin{width:16px;height:16px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite;display:inline-block}
+.btn:not(.pri):not(.dark) .spin{border-color:rgba(0,0,0,.15);border-top-color:var(--or)}
 @keyframes s{to{transform:rotate(360deg)}}
-#toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:50;max-width:calc(100% - 24px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;transition:.2s}
-#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-#toast.bad{background:var(--err)}
-.done{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
-.done[hidden]{display:none}
-.done-c{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ok);border-radius:var(--r);padding:26px 20px;max-width:440px;width:100%;text-align:center}
-.done-c .ck{width:56px;height:56px;border-radius:50%;background:#E6F4EA;color:var(--ok);display:grid;place-items:center;font-size:28px;margin:0 auto 12px}
-.done-c h2{margin:0 0 6px}
-.done-c .id{display:inline-block;margin:8px 0;padding:6px 12px;border-radius:8px;background:var(--or-soft);color:var(--or-d);font-weight:800;letter-spacing:.5px}
-.done-c p{color:var(--mut);margin:6px 0}
-.done-c .send{margin-top:16px}
-.rdv{display:flex;gap:10px;align-items:flex-start;background:#EAF2FB;border:1px solid #B8D3F0;border-left:4px solid #1E6FBF;border-radius:var(--r);padding:12px 14px;margin-bottom:14px;font-size:14px}
-.rdv[hidden]{display:none}
-.rdv b{display:block}
-.rdv small{color:var(--mut)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* ---- Étapes (inspiré de l'espace commercial « Du relevé au devis ») ---- */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 14px}
-.steps button{border:0;background:none;padding:6px 0 8px;text-align:left;border-bottom:3px solid var(--line);font-size:13px;font-weight:650;color:var(--mut);cursor:pointer}
-.steps button b{color:var(--or-d);margin-right:4px}
-.steps button.on{color:var(--ink);border-bottom-color:var(--or)}
-.steps button.passed{border-bottom-color:#F6B977}
-.step[hidden]{display:none!important}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.btn3{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:650;cursor:pointer;width:100%}
-.btn3[disabled]{opacity:.45;cursor:not-allowed}
-.btn3.on{border-color:#B71C1C;color:#B71C1C;background:#FDECEC}
-.mini{font-size:12.5px;color:var(--mut);margin:8px 0 0}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--or-soft);color:var(--or-d)}
-.ex{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0 10px}
-.chk input{width:20px;height:20px;accent-color:var(--or)}
-.recap{font-size:14px}
-.recap dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0 0 12px}
-.recap dt{color:var(--mut)}
-.recap dd{margin:0;font-weight:600;white-space:pre-line}
-.recap h3{font-size:14px;margin:14px 0 6px;color:var(--or-d);text-transform:uppercase;letter-spacing:.5px}
-.ia{background:#F3F0FB;border:1px solid #D9CFF3;border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
-.nav{display:grid;grid-template-columns:1fr 2fr;gap:8px}
-.nav .back{min-height:54px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
-.nav .back[hidden]{display:none}
-.nav.solo{grid-template-columns:1fr}
-.live{min-height:20px}
-.live i{color:var(--mut)}
-.f>label.switch{display:flex;font-weight:400;margin-bottom:0}
-.f>label.chk{display:flex;font-weight:400}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:50;max-width:calc(100% - 24px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;transition:.2s}
+#toast.on{opacity:1;transform:translateX(-50%)}#toast.bad{background:var(--err)}
+.rdv{display:flex;gap:10px;background:#EAF2FB;border:1px solid #B8D3F0;border-left:4px solid #1E6FBF;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}
 </style>
 </head>
 <body>
-
-<header class="hd">
-  <div class="brand">
-    <div class="logo" aria-hidden="true">AM</div>
-    <div><b>Les Ateliers Michel</b><span>Relevé chantier &amp; pré-devis</span></div>
-  </div>
-</header>
+<header class="top"><div class="top-in">
+  <div class="logo"><i>AM</i>Les Ateliers Michel</div>
+  <div class="sp"></div>
+  <span class="pill" id="api-pill" title="Connexion au catalogue Airtable et à l'agent n8n"><span class="d"></span><span id="api-t">Connexion…</span></span>
+</div></header>
 
 <main>
-<form id="f" novalidate autocomplete="on">
+  <div class="rdv" id="rdv" hidden role="status"><span aria-hidden="true">📅</span><div><b id="rdv-t">Relevé lié à un rendez-vous de l'agenda</b><br><small>Coordonnées pré-remplies depuis l'agenda : vérifiez-les.</small></div></div>
+  <div class="date"><span aria-hidden="true">🗓</span><span id="today"></span></div>
+  <h1>Nouveau devis</h1>
+  <p class="sub">ProDevis simulé · Montants mis à jour à la sortie du champ.</p>
 
-  <!-- Bandeau affiché quand le formulaire est ouvert depuis le rappel agenda -->
-  <div class="rdv" id="rdv" hidden role="status"><span aria-hidden="true">📅</span><div><b id="rdv-t">Relevé lié à un rendez-vous de l'agenda</b><small id="rdv-s">Coordonnées pré-remplies depuis l'agenda : vérifiez-les avant l'envoi.</small></div></div>
-
-  <nav class="steps" aria-label="Étapes du relevé">
+  <nav class="steps" aria-label="Étapes">
     <button type="button" data-go="0" class="on"><b>01</b>Relevé</button>
     <button type="button" data-go="1"><b>02</b>Ouvrages</button>
     <button type="button" data-go="2"><b>03</b>Logistique</button>
-    <button type="button" data-go="3"><b>04</b>Envoi</button>
+    <button type="button" data-go="3"><b>04</b>Fiche</button>
+    <button type="button" data-go="4"><b>05</b>Options</button>
+    <button type="button" data-go="5"><b>06</b>Devis</button>
   </nav>
 
-  <!-- =================== ÉTAPE 1 : RELEVÉ =================== -->
-  <div class="step" data-step="0">
-
-  <section class="card" aria-labelledby="t0">
-    <h2 id="t0"><span class="n">1</span>Notes de terrain</h2>
-    <p class="sub">Dictez, enregistrez un mémo et joignez jusqu'à trois photos ou croquis de cotes</p>
-
-    <div class="box">
-      <div class="box-h"><span>🎙️ Mémo vocal</span><span class="timer" id="timer">00:00</span></div>
-      <div class="row2">
-        <button type="button" class="rec" id="rec"><span class="dot"></span><span id="rec-t">Enregistrer</span></button>
-        <button type="button" class="btn3" id="aud-imp">Importer un audio</button>
+  <!-- ===================== 01 RELEVÉ ===================== -->
+  <section class="step" data-step="0">
+    <div class="card">
+      <h2>Notes de terrain <span class="badge ok" id="ia-badge">IA connectée</span></h2>
+      <p class="d">Joignez un mémo et jusqu'à trois photos ou croquis.</p>
+      <div class="box">
+        <div class="box-h"><span>Mémo vocal</span><small id="timer">5 min max.</small></div>
+        <div class="two">
+          <button type="button" class="btn dark" id="rec"><span class="dot"></span><span id="rec-t">Enregistrer</span></button>
+          <button type="button" class="btn" id="aud-imp">Importer un audio</button>
+        </div>
+        <input class="file-in" type="file" id="in-aud" accept="audio/*" tabindex="-1" aria-hidden="true">
+        <div class="audio" id="audio-wrap" hidden><audio id="audio" controls preload="metadata"></audio><button type="button" class="x" id="audio-del" aria-label="Supprimer le mémo">✕</button></div>
       </div>
-      <input class="file-in" type="file" id="in-aud" accept="audio/*" tabindex="-1" aria-hidden="true">
-      <div class="audio" id="audio-wrap" hidden>
-        <audio id="audio" controls preload="metadata"></audio>
-        <button type="button" class="x" id="audio-del" aria-label="Supprimer le mémo vocal">✕</button>
+      <div class="box">
+        <div class="box-h"><span>Photos et croquis</span><span class="badge" id="ph-count">0 / 3</span></div>
+        <div class="two">
+          <button type="button" class="btn" id="ph-cam">📷 Photographier</button>
+          <button type="button" class="btn" id="ph-lib">＋ Importer</button>
+        </div>
+        <input class="file-in" type="file" id="in-cam" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+        <input class="file-in" type="file" id="in-lib" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+        <div class="ph-grid" id="ph-grid" hidden></div>
       </div>
-      <p class="hint" id="rec-hint">5 minutes maximum. Le mémo est transcrit par l'IA à l'envoi : la transcription apparaît dans la fiche à valider.</p>
+      <p class="mini" id="media-note">L'IA transcrit le mémo et lit les cotes des croquis quand vous repérez les cotes. Tout ce qu'elle propose reste à vérifier.</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <div class="f">
+        <label for="notes">Notes de visite ou transcription manuelle</label>
+        <textarea id="notes" data-k="notes" maxlength="4000" placeholder="Ex. 2 fenêtres PVC 1230 × 1180 mm"></textarea>
+      </div>
+      <button type="button" class="btn ghost" id="cotes" style="padding-left:0">Repérer les cotes dans le texte →</button>
+      <div class="ia" id="ia-res" hidden></div>
     </div>
 
-    <div class="box">
-      <div class="box-h"><span>📷 Photos &amp; croquis de cotes</span><span id="ph-count">0 / 3</span></div>
-      <div class="ph-btns">
-        <button type="button" class="btn2" id="ph-cam">📷 Photographier</button>
-        <button type="button" class="btn2" id="ph-lib">＋ Importer</button>
+    <div class="card">
+      <h2>Client et chantier</h2>
+      <div class="grid2">
+        <div class="f"><label for="c-nom">Prénom et nom</label><input type="text" id="c-nom" data-k="client.nom" autocomplete="name" maxlength="80"></div>
+        <div class="f"><label for="c-tel">Téléphone</label><input type="tel" id="c-tel" data-k="client.telephone" autocomplete="tel" inputmode="tel" maxlength="20"></div>
+        <div class="f"><label for="c-mail">E-mail</label><input type="email" id="c-mail" data-k="client.email" autocomplete="email" inputmode="email" autocapitalize="off"></div>
+        <div class="f"><label for="c-adr">Adresse complète</label>
+          <div class="adr"><input type="text" id="c-adr" data-k="chantier.adresse" autocomplete="off" maxlength="160" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="adr-list"><ul id="adr-list" role="listbox" hidden></ul></div>
+          <p class="ok-t" id="adr-ok" hidden></p>
+        </div>
+        <div class="f"><label for="c-bat">Bâtiment</label><select id="c-bat" data-k="chantier.batiment"><option>Maison</option><option>Appartement</option><option>Local professionnel</option><option>Autre</option></select></div>
+        <div class="f"><label for="c-log">Logement de plus de 2 ans</label><select id="c-log" data-k="chantier.logement"><option value="a_confirmer">À confirmer</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+        <div class="f"><label for="c-etage">Étage</label><input type="number" id="c-etage" data-k="chantier.etage" inputmode="numeric" min="-2" max="30" step="1"></div>
+        <div class="f"><span class="lbl">&nbsp;</span><label class="chk"><input type="checkbox" data-k="chantier.sans_ascenseur"> Sans ascenseur</label></div>
+        <div class="f"><label for="c-int">Intervention</label><select id="c-int" data-k="chantier.intervention"><option>Dépose totale</option><option>Rénovation</option><option>Neuf</option><option>Agencement</option></select></div>
+        <div class="f"><label for="c-acc">Accès et contraintes</label><input type="text" id="c-acc" data-k="chantier.acces" maxlength="200"></div>
       </div>
-      <input class="file-in" type="file" id="in-cam" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
-      <input class="file-in" type="file" id="in-lib" accept="image/*" multiple tabindex="-1" aria-hidden="true">
-      <div class="ph-grid" id="ph-grid"></div>
-      <p class="hint">L'IA lit les cotes écrites sur les croquis et ce qui est visible (type de menuiserie, état, accès). Elle ne remplace pas le métré.</p>
     </div>
 
-    <div class="f" data-field>
-      <label for="notes">Notes de visite ou transcription</label>
-      <textarea id="notes" name="notes" maxlength="2000" placeholder="Ex : 2 fenêtres PVC blanches 1230 × 1180 mm, dépose comprise. Allège à recontrôler côté cuisine."></textarea>
-      <div class="row2" style="margin-top:8px">
-        <button type="button" class="btn3" id="dict">🎤 Dicter dans les notes</button>
-        <button type="button" class="btn3" id="cotes">Repérer les cotes →</button>
-      </div>
-      <p class="mini live" id="dict-live" aria-live="polite"></p>
-      <p class="err"></p>
+    <div class="card">
+      <h2>Essayer sans saisir</h2>
+      <p class="d">Exemples fictifs. Remplace le client, le texte et les ouvrages.</p>
+      <div class="two"><button type="button" class="btn" data-ex="0">Deux fenêtres</button><button type="button" class="btn" data-ex="1">Sur-mesure</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Relevé de visite</h2>
+      <ul class="steps-list"><li>1. Notez les mesures ou joignez vos fichiers.</li><li>2. Vérifiez chaque ouvrage et le temps de pose.</li><li>3. Contrôlez la fiche, puis les options et le devis.</li></ul>
+      <div class="actions"><button type="button" class="btn pri" data-next="1">Vérifier les ouvrages</button><button type="button" class="btn" data-draft>Enregistrer le brouillon</button></div>
     </div>
   </section>
 
-  <section class="card" aria-labelledby="t1">
-    <h2 id="t1"><span class="n">2</span>Client &amp; chantier</h2>
-    <p class="sub">Coordonnées du client et contraintes d'accès</p>
-
-    <div class="g2">
-      <div class="f" data-field>
-        <label for="nom">Nom <em>*</em></label>
-        <input type="text" id="nom" name="nom" minlength="2" maxlength="60" autocomplete="family-name" autocapitalize="characters" placeholder="Ex : DUPONT">
-        <p class="err"></p>
-      </div>
-      <div class="f" data-field>
-        <label for="prenom">Prénom <em>*</em></label>
-        <input type="text" id="prenom" name="prenom" minlength="2" maxlength="60" autocomplete="given-name" autocapitalize="words" placeholder="Ex : Jean-Marc">
-        <p class="err"></p>
-      </div>
-      <div class="f" data-field>
-        <label for="telephone">Téléphone <em>*</em></label>
-        <input type="tel" id="telephone" name="telephone" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
-        <p class="err"></p>
-      </div>
-      <div class="f" data-field>
-        <label for="email">E-mail <em>*</em></label>
-        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="client@exemple.fr">
-        <p class="err"></p>
-      </div>
-    </div>
-
-    <div class="f" data-field>
-      <label for="adresse">Adresse complète du chantier <em>*</em></label>
-      <div class="adr-box">
-        <input type="text" id="adresse" name="adresse" minlength="5" maxlength="160" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="adr-list" placeholder="Tapez le début : 14 rue Saint-Aubin Angers">
-        <ul class="adr-list" id="adr-list" role="listbox" hidden></ul>
-      </div>
-      <p class="adr-ok" id="adr-ok" hidden></p>
-      <p class="hint">Choisissez l'adresse dans la liste proposée (Base Adresse Nationale) : elle sert au calcul du trajet depuis Le Lion-d'Angers.</p>
-      <p class="err"></p>
-    </div>
-
-    <div class="f" data-field>
-      <span class="lbl" id="l-bat">Bâtiment <em>*</em></span>
-      <div class="chips" data-name="type_batiment" data-required role="radiogroup" aria-labelledby="l-bat"></div>
-      <p class="err"></p>
-    </div>
-
-    <div class="f" data-field>
-      <span class="lbl" id="l-log">Logement achevé depuis plus de 2 ans ? <em>*</em></span>
-      <div class="chips seg" style="grid-template-columns:repeat(3,1fr)" data-name="logement" data-required role="radiogroup" aria-labelledby="l-log"></div>
-      <p class="hint">Détermine le taux de TVA : 5,5 % ou 10 % si plus de 2 ans, 20 % sinon. « À confirmer » est signalé dans la fiche.</p>
-      <p class="err"></p>
-    </div>
-
-    <div class="f" data-field>
-      <span class="lbl" id="l-etage">Étage d'intervention <em>*</em></span>
-      <div class="chips sm" data-name="etage" data-default="RDC" data-required role="radiogroup" aria-labelledby="l-etage"></div>
-      <label class="switch" for="sans_ascenseur">
-        <span><b>Sans ascenseur</b><small>Majoration d'accès appliquée à partir du 2e étage</small></span>
-        <input type="checkbox" id="sans_ascenseur" name="sans_ascenseur">
-        <span class="tg" aria-hidden="true"></span>
-      </label>
-      <p class="err"></p>
-    </div>
-
-    <div class="f" data-field>
-      <span class="lbl" id="l-int">Intervention <em>*</em></span>
-      <div class="chips" data-name="type_intervention" data-required role="radiogroup" aria-labelledby="l-int"></div>
-      <p class="err"></p>
-    </div>
-
-    <div class="f" data-field>
-      <label for="acces">Accès et contraintes <i>(facultatif)</i></label>
-      <input type="text" id="acces" name="acces" maxlength="200" placeholder="Ex : rue étroite, stationnement difficile, escalier en colimaçon">
-      <label class="switch" for="centre_ville">
-        <span><b>Hyper-centre ou zone ABF</b><small>Majoration centre-ville (+10 % du temps de pose)</small></span>
-        <input type="checkbox" id="centre_ville" name="centre_ville">
-        <span class="tg" aria-hidden="true"></span>
-      </label>
-      <p class="err"></p>
-    </div>
+  <!-- ===================== 02 OUVRAGES ===================== -->
+  <section class="step" data-step="1" hidden>
+    <div class="card"><h2>Relevé joint</h2><p class="d" id="releve-1" style="white-space:pre-line;margin:0"></p></div>
+    <div id="ouvrages"></div>
+    <button type="button" class="btn w" id="add-ouv" style="margin-bottom:14px">+ Ajouter un ouvrage</button>
+    <div class="sum" data-sum></div>
+    <div class="actions"><button type="button" class="btn pri" data-next="2">Pose et trajet</button><div class="actions row"><button type="button" class="btn" data-draft>Enregistrer le brouillon</button><button type="button" class="btn" data-prev>Retour</button></div></div>
   </section>
 
-  <section class="card" aria-labelledby="tx">
-    <h2 id="tx"><span class="n">↺</span>Essayer sans saisir</h2>
-    <p class="sub">Exemples fictifs : remplacent le client, les notes et les ouvrages</p>
-    <div class="ex" style="margin-bottom:14px">
-      <button type="button" class="btn3" data-ex="0">Deux fenêtres</button>
-      <button type="button" class="btn3" data-ex="1">Porte-fenêtre + volet</button>
-    </div>
-  </section>
-  </div>
-
-  <!-- =================== ÉTAPE 2 : OUVRAGES =================== -->
-  <div class="step" data-step="1" hidden>
-  <section class="card" aria-labelledby="t2">
-    <h2 id="t2"><span class="n">3</span>Ouvrages &amp; QCM technique</h2>
-    <p class="sub">Un bloc par ouvrage, cotes en millimètres</p>
-
-    <div class="f" data-field>
-      <span class="lbl" id="l-four">Fournisseur préféré <em>*</em></span>
-      <div class="chips" data-name="fournisseur" data-required role="radiogroup" aria-labelledby="l-four"></div>
-      <p class="hint">Appliqué à tous les ouvrages, sauf si vous en choisissez un autre dans l'ouvrage.</p>
-      <p class="err"></p>
-    </div>
-
-    <div class="f">
-      <span class="lbl">Ouvrages &amp; dimensions <em>*</em></span>
-      <div id="ouvrages"></div>
-      <button type="button" class="btn2" id="add-ouv">+ Ajouter un ouvrage</button>
-    </div>
-
-    <div class="f" data-field>
-      <span class="lbl" id="l-coul">Couleur / RAL <em>*</em></span>
-      <div class="chips" data-name="couleur" data-required role="radiogroup" aria-labelledby="l-coul"></div>
-      <p class="err"></p>
-    </div>
-    <div class="f" data-field id="c-bico" hidden>
-      <label for="couleur_ext">Couleur extérieure (code RAL) <em>*</em></label>
-      <input type="text" id="couleur_ext" name="couleur_ext" autocapitalize="characters" placeholder="Ex : RAL 7016">
-      <p class="hint">Intérieur blanc, extérieur dans le code saisi.</p>
-      <p class="err"></p>
-    </div>
-    <div class="f" data-field id="c-autre" hidden>
-      <label for="couleur_code">Code RAL ou référence fournisseur <em>*</em></label>
-      <input type="text" id="couleur_code" name="couleur_code" autocapitalize="characters" placeholder="Ex : RAL 7035 ou K-Line Gris Sablé 2900">
-      <p class="err"></p>
-    </div>
-
-    <div class="f" data-field>
-      <span class="lbl" id="l-vit">Vitrage <em>*</em></span>
-      <div class="chips" data-name="vitrage" data-required role="radiogroup" aria-labelledby="l-vit"></div>
-      <p class="err"></p>
-    </div>
-
-    <div class="f" data-field>
-      <span class="lbl" id="l-fin">Finition &amp; quincaillerie <i>(plusieurs choix possibles)</i></span>
-      <div class="chips" data-name="finition" data-multi data-exclusive="Standard" data-default="Standard" role="group" aria-labelledby="l-fin"></div>
-      <p class="err"></p>
-    </div>
-  </section>
-  </div>
-
-  <!-- =================== ÉTAPE 3 : LOGISTIQUE =================== -->
-  <div class="step" data-step="2" hidden>
-  <section class="card" aria-labelledby="t3">
-    <h2 id="t3"><span class="n">4</span>Temps de l'équipe &amp; moyens</h2>
-    <p class="sub">Indiquez les heures cumulées de tous les poseurs. Le trajet est calculé automatiquement.</p>
-
-    <div class="f" data-field>
-      <span class="lbl" id="l-pos">Poseurs prévus <em>*</em></span>
-      <div class="chips seg" data-name="nb_poseurs" data-default="2" data-required role="radiogroup" aria-labelledby="l-pos"></div>
-      <p class="err"></p>
-    </div>
-
-    <div class="f" data-field>
-      <span class="lbl">Temps estimé <i>(heures, toute l'équipe)</i></span>
-      <div class="row2">
-        <div><label class="mini" for="h_pose">Pose · h</label><input type="number" id="h_pose" name="h_pose" inputmode="decimal" min="0" max="200" step="0.5" placeholder="Ex : 6"></div>
-        <div><label class="mini" for="h_depose">Dépose · h</label><input type="number" id="h_depose" name="h_depose" inputmode="decimal" min="0" max="200" step="0.5" placeholder="Ex : 1,5"></div>
+  <!-- ===================== 03 LOGISTIQUE ===================== -->
+  <section class="step" data-step="2" hidden>
+    <div class="card">
+      <h2>Temps de l'équipe</h2>
+      <p class="d">Indiquez les heures cumulées de tous les poseurs.</p>
+      <div class="grid2">
+        <div class="f"><label for="l-pose">Pose · h</label><input type="number" id="l-pose" data-k="logistique.heures_pose" inputmode="decimal" min="0" max="300" step="0.5"></div>
+        <div class="f"><label for="l-dep">Dépose · h</label><input type="number" id="l-dep" data-k="logistique.heures_depose" inputmode="decimal" min="0" max="300" step="0.5"></div>
+        <div class="f"><label for="l-pos">Poseurs</label><input type="number" id="l-pos" data-k="logistique.poseurs" inputmode="numeric" min="1" max="8" step="1"></div>
+        <div class="f"><label for="l-fa">Frais annexes HT</label><input type="number" id="l-fa" data-k="logistique.frais_annexes" inputmode="decimal" min="0" max="20000" step="1"></div>
       </div>
-      <p class="hint">Laisser vide pour que l'agent l'estime à partir du catalogue. Le commercial peut le corriger dans la fiche.</p>
-      <p class="err"></p>
+      <p class="mini" id="h-prop" style="margin-top:-6px;margin-bottom:12px"></p>
+      <div class="f"><label for="l-mat">Matériel et manutention</label><input type="text" id="l-mat" data-k="logistique.materiel" maxlength="160"></div>
+      <div class="two"><label class="chk"><input type="checkbox" data-k="chantier.acces_difficile"> Accès difficile</label><label class="chk"><input type="checkbox" data-k="chantier.centre_ville"> Centre-ville</label></div>
     </div>
-
-    <div class="f" data-field>
-      <span class="lbl" id="l-man">Matériel et manutention <i>(plusieurs choix possibles)</i></span>
-      <div class="chips" data-name="manutention" data-multi data-exclusive="Aucun" data-default="Aucun" role="group" aria-labelledby="l-man"></div>
-      <input type="text" id="materiel" name="materiel" maxlength="160" placeholder="Précision : monte-charge, protections, accès par jardin…" style="margin-top:8px">
-      <label class="switch" for="acces_difficile">
-        <span><b>Accès difficile</b><small>Manutention manuelle lourde, passage étroit</small></span>
-        <input type="checkbox" id="acces_difficile" name="acces_difficile">
-        <span class="tg" aria-hidden="true"></span>
-      </label>
-      <p class="err"></p>
-    </div>
-
-    <div class="f" data-field>
-      <label for="frais_annexes">Frais annexes HT <i>(facultatif, €)</i></label>
-      <input type="number" id="frais_annexes" name="frais_annexes" inputmode="decimal" min="0" max="20000" step="1" placeholder="Ex : 0">
-      <p class="hint">Benne, stationnement payant… Repris dans la fiche pour le commercial.</p>
-      <p class="err"></p>
-    </div>
-  </section>
-  </div>
-
-  <!-- =================== ÉTAPE 4 : ENVOI =================== -->
-  <div class="step" data-step="3" hidden>
-  <section class="card" aria-labelledby="t4">
-    <h2 id="t4"><span class="n">5</span>Vérifier et envoyer</h2>
-    <p class="sub">L'agent prépare la fiche Prodevis ; vous la validez par e-mail avant tout devis</p>
-    <div class="recap" id="recap"></div>
-    <div class="ia" id="recap-ia" hidden></div>
-    <button type="button" class="btn3" id="draft-save" style="margin-bottom:14px">Enregistrer le brouillon sur cet appareil</button>
-  </section>
-  </div>
-
-  <div class="bar">
-    <div class="bar-in">
-      <div class="sum" id="sum" aria-live="polite"></div>
-      <div class="nav" id="nav">
-        <button type="button" class="back" id="back" hidden>Retour</button>
-        <button type="submit" class="send" id="send"><span id="send-t">Vérifier les ouvrages</span></button>
+    <div class="card">
+      <h2>Depuis Le Lion-d'Angers <span class="badge" id="trajet-badge">—</span></h2>
+      <div class="grid3">
+        <div class="f"><label for="t-min">Aller · min</label><input type="number" id="t-min" data-k="trajet.aller_min" inputmode="numeric" min="0" max="600" step="1"></div>
+        <div class="f"><label for="t-km">Aller · km</label><input type="number" id="t-km" data-k="trajet.aller_km" inputmode="decimal" min="0" max="1500" step="0.1"></div>
+        <div class="f"><label for="t-veh">Véhicules · 0 = auto</label><input type="number" id="t-veh" data-k="logistique.vehicules" inputmode="numeric" min="0" max="6" step="1"></div>
       </div>
+      <div class="two"><label class="chk"><input type="checkbox" data-k="logistique.materiel_lourd"> Matériel lourd</label><label class="chk"><input type="checkbox" data-k="logistique.grue"> Location de grue</label></div>
+      <div class="f" style="margin-top:14px"><label for="t-gd">Grand déplacement HT</label><input type="number" id="t-gd" data-k="logistique.grand_deplacement" inputmode="decimal" min="0" max="20000" step="1"></div>
     </div>
-  </div>
-</form>
+    <div class="sum" data-sum></div>
+    <div class="actions"><button type="button" class="btn pri" data-next="3">Contrôler la fiche</button><div class="actions row"><button type="button" class="btn" data-draft>Enregistrer le brouillon</button><button type="button" class="btn" data-prev>Retour</button></div></div>
+  </section>
+
+  <!-- ===================== 04 FICHE ===================== -->
+  <section class="step" data-step="3" hidden>
+    <div class="card" id="fiche"></div>
+    <div class="card">
+      <div class="two" style="margin-bottom:14px"><button type="button" class="btn" data-goto="1">Corriger les ouvrages</button><button type="button" class="btn" data-goto="2">Corriger les temps</button></div>
+      <div class="grid2">
+        <div class="f"><label for="f-rem">Remise client en %</label><input type="number" id="f-rem" data-k="remise_pct" inputmode="decimal" min="0" max="30" step="0.5"></div>
+        <div class="f"><label for="f-com">Commentaire interne</label><input type="text" id="f-com" data-k="commentaire" maxlength="500"></div>
+      </div>
+      <button type="button" class="btn danger w" id="rejeter">Rejeter la fiche</button>
+    </div>
+    <div class="card"><h2>Relevé joint</h2><p class="d" id="releve-2" style="white-space:pre-line;margin:0"></p></div>
+    <div class="sum" data-sum></div>
+    <div class="actions"><button type="button" class="btn pri" data-next="4" id="valider-fiche">Valider la fiche</button><div class="actions row"><button type="button" class="btn" data-draft>Enregistrer le brouillon</button><button type="button" class="btn" data-prev>Retour</button></div></div>
+  </section>
+
+  <!-- ===================== 05 OPTIONS ===================== -->
+  <section class="step" data-step="4" hidden>
+    <div class="warnbox">Confirmez les options, tarifs et performances auprès du fournisseur. Les options du catalogue sont chiffrées automatiquement ; les autres montants sont saisis à la main.</div>
+    <div id="options"></div>
+    <div class="sum" data-sum></div>
+    <div class="actions"><button type="button" class="btn pri" data-next="5">Confirmer les options</button><div class="actions row"><button type="button" class="btn" data-draft>Enregistrer le brouillon</button><button type="button" class="btn" data-prev>Retour</button></div></div>
+  </section>
+
+  <!-- ===================== 06 DEVIS ===================== -->
+  <section class="step" data-step="5" hidden>
+    <div class="card devis" id="devis"></div>
+    <div class="sum" data-sum></div>
+    <div id="devis-res"></div>
+    <p class="mini" id="devis-note"></p>
+    <div class="actions"><button type="button" class="btn pri" id="envoyer">Créer le devis et préparer l'envoi</button><div class="actions row"><button type="button" class="btn" data-draft>Enregistrer le brouillon</button><button type="button" class="btn" data-prev>Retour</button></div></div>
+  </section>
 </main>
-
-<div class="done" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="done-t">
-  <div class="done-c">
-    <div class="ck" aria-hidden="true">✓</div>
-    <h2 id="done-t">Relevé envoyé</h2>
-    <div class="id" id="done-id"></div>
-    <p id="done-msg"></p>
-    <p id="done-time"></p>
-    <button type="button" class="send" id="again">Nouveau relevé</button>
-  </div>
-</div>
-
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* =========================================================================
+   CALCUL DÉTERMINISTE DU DEVIS — Les Ateliers Michel
+   Même code dans le formulaire (estimation en direct) et dans n8n (fiche de
+   contrôle qui fait foi). Aucun calcul n'est confié à l'IA.
+   Entrées : catalogue (Airtable + Google Sheet), relevé saisi, trajet.
+   ========================================================================= */
+var AM_CALC = (function () {
+  // ---- Paramètres métier : À VALIDER PAR BRUNO (absents des référentiels) ----
+  var P = {
+    SEUIL_TRAJET_GRATUIT_MIN: 45,     // ≤ 45 min aller : absorbé dans la marge
+    COUT_KM_VEHICULE: 0.65,           // € HT / km / véhicule
+    FORFAIT_DEPLACEMENT_POSEUR: 12.5, // € HT / jour / poseur (si > 45 min)
+    FORFAIT_REPAS_HEURE: 2.0,         // € HT / heure / personne mobilisée
+    COEFF_ENERGIE: 0.035,             // 3,5 % sur fournitures + déplacement
+    HEURES_PAR_JOUR: 7,
+    MATERIEL_LOURD_HT: 450,           // nacelle ou échafaudage
+    GRUE_HT: 1400,                    // location grue hors charge
+    TAUX_HORAIRE_DEFAUT: 55,
+    MAJ_ACCES: 0.15, MAJ_CENTRE: 0.10, MAJ_DEPOSE: 0.25 // repli si la règle manque dans le Sheet
+  };
+  var r2 = function (n) { return Math.round((Number(n) || 0) * 100) / 100; };
+  var r1 = function (n) { return Math.round((Number(n) || 0) * 10) / 10; };
+  var num = function (v) {
+    if (typeof v === 'number') return v;
+    var s = String(v === undefined || v === null ? '' : v).replace(/[^\d,.\-]/g, '').replace(',', '.');
+    var n = parseFloat(s); return isNaN(n) ? 0 : n;
+  };
+  var pct = function (v) { if (v === undefined || v === null || v === '') return null; if (typeof v === 'string' && v.indexOf('%') >= 0) return num(v) / 100; var n = num(v); return n > 1 ? n / 100 : n; };
+  function regle(cat, code) { return (cat.regles || []).filter(function (r) { return r.code === code; })[0] || null; }
+  function majo(cat, code, def) { var r = regle(cat, code); var p = r ? pct(r.majoration) : null; return p === null ? def : p; }
+
+  // Prix unitaire HT : formule Airtable « Lignes de devis » (max(minimum, prix m² × surface) × coef + options)
+  function prixUnitaire(g, o) {
+    var surface = (num(o.largeur_mm) / 10) * (num(o.hauteur_mm) / 10) / 10000;
+    return r2(Math.max(num(g.prix_min), num(g.prix_m2) * surface) * (num(g.coef) || 1) + num(o.options_ht));
+  }
+  function fournisseurDe(cat, g) { return (cat.fournisseurs || []).filter(function (f) { return f.nom === g.fournisseur; })[0] || null; }
+  // TVA indicative selon les règles RGE (le commercial confirme)
+  function tvaSuggeree(cat, g, logement) {
+    if (logement === 'non') return '20 %';
+    var uw = g ? num(g.uw) : 0, c = g ? g.categorie : '';
+    var ok = c === 'Volet roulant' ? uw > 0.22 : (c === 'Baie vitrée' || c === "Porte d'entrée") ? (uw > 0 && uw <= 1.4) : (uw > 0 && uw <= 1.3);
+    return ok ? '5,5 %' : '10 %';
+  }
+  function heuresBase(cat, ouvrages) {
+    return ouvrages.reduce(function (s, o) {
+      var g = (cat.gammes || []).filter(function (x) { return x.id === o.gamme_id; })[0];
+      return s + (g ? num(g.temps_pose) * (num(o.quantite) || 1) : 0);
+    }, 0);
+  }
+  // Heures proposées par défaut à l'étape Logistique (modifiables par le commercial)
+  function heuresProposees(cat, rel) {
+    var base = heuresBase(cat, rel.ouvrages || []);
+    var c = rel.chantier || {};
+    var acces = (c.sans_ascenseur && num(c.etage) >= 2) || c.acces_difficile ? majo(cat, 'MAJ-CHNT-ACCES-08', P.MAJ_ACCES) : 0;
+    var centre = c.centre_ville ? majo(cat, 'MAJ-CHNT-CENTRE-09', P.MAJ_CENTRE) : 0;
+    var depose = /d[ée]pose/i.test(c.intervention || '') ? majo(cat, 'MAJ-CHNT-DEPOSE-07', P.MAJ_DEPOSE) : 0;
+    return { base: r1(base), pose: r1(base * (1 + acces + centre)), depose: r1(base * depose), maj_acces: acces, maj_centre: centre, maj_depose: depose };
+  }
+
+  function calculer(cat, rel) {
+    var c = rel.chantier || {}, L = rel.logistique || {}, T = rel.trajet || {};
+    var alertes = [], sources = [];
+    var tauxEnt = num((cat.entreprise || {}).taux_horaire) || P.TAUX_HORAIRE_DEFAUT;
+
+    // ---- 1. Fournitures ----
+    var lignes = (rel.ouvrages || []).map(function (o, i) {
+      var g = (cat.gammes || []).filter(function (x) { return x.id === o.gamme_id; })[0];
+      var q = Math.max(1, Math.round(num(o.quantite) || 1));
+      if (!g) { alertes.push('Ouvrage ' + (i + 1) + ' : aucune gamme du catalogue choisie'); return { n: i + 1, trouve: false, quantite: q, total_ht: 0, libelle: o.produit || 'Ouvrage ' + (i + 1) }; }
+      var pu = prixUnitaire(g, o), indicatif = false;
+      if (o.sur_mesure) {
+        indicatif = true;
+        if (num(o.prix_indicatif) > 0) pu = r2(num(o.prix_indicatif) + num(o.options_ht));
+        alertes.push('Ouvrage ' + (i + 1) + ' : sur-mesure, prix fournisseur à confirmer (prix indicatif ' + pu.toFixed(2).replace('.', ',') + ' € HT/u)');
+      }
+      if (g.std_l && g.std_h && (Math.abs(num(o.largeur_mm) - g.std_l) > 50 || Math.abs(num(o.hauteur_mm) - g.std_h) > 50)) {
+        alertes.push('Ouvrage ' + (i + 1) + ' : ' + o.largeur_mm + ' × ' + o.hauteur_mm + ' mm ≠ standard ' + g.std_l + ' × ' + g.std_h + ' mm — prix au m² appliqué, à vérifier');
+      }
+      if (!(num(o.largeur_mm) >= 200 && num(o.hauteur_mm) >= 200)) alertes.push('Ouvrage ' + (i + 1) + ' : cotes manquantes ou trop petites');
+      var f = fournisseurDe(cat, g), accord = 'Fabrication interne';
+      if (!/atelier michel/i.test(g.fournisseur || '')) {
+        if (f && f.actif) accord = 'Accord actif (−' + Math.round(num(f.remise) * 100) + ' %)';
+        else { accord = 'HORS ACCORD-CADRE'; alertes.push(g.fournisseur + ' : aucun accord-cadre actif — vérifier la gamme'); }
+      }
+      sources.push(g.ref + ' → ' + (g.source || 'catalogue Airtable'));
+      var tva = o.tva || tvaSuggeree(cat, g, c.logement);
+      return {
+        n: i + 1, trouve: true, gamme_id: g.id, ref: g.ref, libelle: g.designation, categorie: g.categorie, fournisseur: g.fournisseur,
+        quantite: q, largeur_mm: num(o.largeur_mm), hauteur_mm: num(o.hauteur_mm), finition: o.finition || '', options: o.options || {},
+        pu_ht: pu, total_ht: r2(pu * q), indicatif: indicatif, tva: tva, uw: g.uw, sw: g.sw, accord: accord,
+        temps_pose: num(g.temps_pose) * q, taux_horaire: num(g.taux_horaire) || tauxEnt
+      };
+    });
+    var fournitures = r2(lignes.reduce(function (s, l) { return s + l.total_ht; }, 0));
+
+    // ---- 2. Main-d'œuvre (heures de l'étape Logistique, sinon proposées) ----
+    var hp = heuresProposees(cat, rel);
+    var hPose = L.heures_pose === null || L.heures_pose === undefined || L.heures_pose === '' ? hp.pose : num(L.heures_pose);
+    var hDepose = L.heures_depose === null || L.heures_depose === undefined || L.heures_depose === '' ? hp.depose : num(L.heures_depose);
+    if (hp.maj_acces) sources.push('MAJ-CHNT-ACCES-08 : +' + Math.round(hp.maj_acces * 100) + ' % (étage ' + num(c.etage) + (c.sans_ascenseur ? ' sans ascenseur' : '') + (c.acces_difficile ? ', accès difficile' : '') + ')');
+    if (hp.maj_centre) sources.push('MAJ-CHNT-CENTRE-09 : +' + Math.round(hp.maj_centre * 100) + ' % (hyper-centre / ABF)');
+    if (hp.maj_depose) sources.push('MAJ-CHNT-DEPOSE-07 : dépose = ' + Math.round(hp.maj_depose * 100) + ' % du temps de pose');
+    if (Math.abs(hPose - hp.pose) > 0.05 || Math.abs(hDepose - hp.depose) > 0.05) alertes.push('Temps modifiés par le commercial : ' + r1(hPose) + ' h de pose et ' + r1(hDepose) + ' h de dépose (catalogue : ' + hp.pose + ' h et ' + hp.depose + ' h)');
+    var heures = r1(hPose + hDepose);
+    var taux = lignes.length && lignes[0].trouve ? lignes[0].taux_horaire : tauxEnt;
+    var mo = r2(heures * taux);
+    var poseurs = Math.max(1, Math.round(num(L.poseurs) || 2));
+    var jours = Math.max(0.5, Math.ceil(heures / (P.HEURES_PAR_JOUR * poseurs) * 2) / 2);
+    var vehicules = num(L.vehicules) > 0 ? Math.round(num(L.vehicules)) : Math.ceil(poseurs / 2);
+
+    // ---- 3. Trajet depuis Le Lion-d'Angers (règle des 45 min) ----
+    var allerMin = T.aller_min === null || T.aller_min === undefined || T.aller_min === '' ? null : num(T.aller_min);
+    var allerKm = T.aller_km === null || T.aller_km === undefined || T.aller_km === '' ? null : num(T.aller_km);
+    var nbAR = Math.ceil(jours);
+    var deplacement = 0, regleDepl;
+    if (allerMin === null) { regleDepl = 'Trajet non calculé'; alertes.push('Trajet non calculé : saisissez le temps aller à l\'étape Logistique'); }
+    else if (allerMin > P.SEUIL_TRAJET_GRATUIT_MIN) {
+      deplacement = r2((allerKm || 0) * 2 * nbAR * vehicules * P.COUT_KM_VEHICULE + poseurs * P.FORFAIT_DEPLACEMENT_POSEUR * nbAR);
+      regleDepl = 'Facturé (' + Math.round(allerMin) + ' min > ' + P.SEUIL_TRAJET_GRATUIT_MIN + ' min)';
+      if (allerKm === null) alertes.push('Distance inconnue : frais kilométriques non comptés');
+    } else regleDepl = 'Absorbé (' + Math.round(allerMin) + ' min ≤ ' + P.SEUIL_TRAJET_GRATUIT_MIN + ' min)';
+    if (T.source) sources.push('Trajet : ' + T.source);
+
+    // ---- 4. Frais annexes, restauration, énergie ----
+    var restauration = r2((heures + (allerMin === null ? 0 : allerMin * 2 / 60 * nbAR * poseurs)) * P.FORFAIT_REPAS_HEURE);
+    var equipement = (L.materiel_lourd ? P.MATERIEL_LOURD_HT : 0) + (L.grue ? P.GRUE_HT : 0);
+    var annexes = r2(num(L.frais_annexes) + num(L.grand_deplacement));
+    var energie = r2((fournitures + deplacement) * P.COEFF_ENERGIE);
+    if (L.grue) alertes.push('Location de grue (' + P.GRUE_HT + ' € HT) : confirmer la disponibilité et l\'autorisation de voirie');
+
+    // ---- 5. TVA (un seul taux par devis, comme Prodevis) ----
+    var compte = {};
+    lignes.forEach(function (l) { if (l.trouve) compte[l.tva] = (compte[l.tva] || 0) + l.total_ht; });
+    var tauxTva = Object.keys(compte).sort(function (a, b) { return compte[b] - compte[a]; })[0] || (c.logement === 'non' ? '20 %' : '10 %');
+    if (Object.keys(compte).length > 1) alertes.push('Taux de TVA différents entre ouvrages : ' + Object.keys(compte).join(', ') + ' — le devis applique ' + tauxTva + ', à vérifier');
+    if (c.logement === 'a_confirmer') alertes.push('Âge du logement à confirmer : TVA ' + tauxTva + ' provisoire');
+    var tvaPct = tauxTva === '5,5 %' ? 0.055 : tauxTva === '10 %' ? 0.1 : 0.2;
+
+    var remise = Math.min(30, Math.max(0, num(rel.remise_pct))) / 100;
+    var sousTotal = fournitures + mo + deplacement + restauration + equipement + annexes + energie;
+    var totalHt = r2(sousTotal * (1 - remise));
+    var montantTva = r2(totalHt * tvaPct);
+    var ttc = r2(totalHt + montantTva);
+    return {
+      lignes: lignes, fournitures_ht: fournitures,
+      heures: { pose: r1(hPose), depose: r1(hDepose), total: heures, proposees: hp, taux_horaire: taux },
+      main_oeuvre_ht: mo, poseurs: poseurs, jours: jours, vehicules: vehicules, allers_retours: nbAR,
+      trajet: { aller_min: allerMin, aller_km: allerKm, regle: regleDepl },
+      deplacement_ht: deplacement, restauration_ht: restauration, equipement_ht: equipement, annexes_ht: annexes, energie_ht: energie,
+      remise_pct: r2(remise * 100), remise_ht: r2(sousTotal * remise),
+      total_ht: totalHt, taux_tva: tauxTva, tva: montantTva, total_ttc: ttc, acompte_ttc: r2(ttc * 0.3),
+      indicatif: lignes.some(function (l) { return l.indicatif; }),
+      alertes: alertes, sources: sources, parametres: P
+    };
+  }
+  return { calculer: calculer, heuresProposees: heuresProposees, prixUnitaire: prixUnitaire, tvaSuggeree: tvaSuggeree, P: P };
+})();
+
+
 (function () {
   'use strict';
-
-  /* =========================================================
-     CONFIGURATION
-     ========================================================= */
-  var CONFIG = {
-    // Adresse du webhook n8n (POST). Valeur par défaut, remplacée par ?n8n=https://votre-espace.app.n8n.cloud
-    WEBHOOK_URL: 'https://ineselmadini.app.n8n.cloud/webhook/fiche-prodevis-b2c',
-    MAX_PHOTOS: 3,
-    PHOTO_MAX_PX: 1600,      // côté le plus long après compression
-    PHOTO_QUALITY: 0.8,      // qualité JPEG
-    AUDIO_MAX_SEC: 300,      // 5 min
-    AUDIO_RATE: 16000,       // le mémo est converti en WAV mono 16 kHz : format lu par Gemini
-    TIMEOUT_MS: 120000,      // envoi en 4G + transcription : on laisse le temps
-    SOURCE: 'webapp-releve-chantier-v2',
-    DRAFT_KEY: 'am_releve_brouillon_v2'
+  /* ======================= CONFIGURATION ======================= */
+  var CFG = {
+    N8N: 'https://ineselmadini.app.n8n.cloud',            // remplacé par ?n8n=https://votre-espace.app.n8n.cloud
+    MAX_PHOTOS: 3, PHOTO_MAX_PX: 1600, PHOTO_QUALITY: 0.8,
+    AUDIO_MAX_SEC: 300, AUDIO_RATE: 16000,
+    DRAFT_KEY: 'am_devis_brouillon_v3', TIMEOUT: 120000
   };
-  function webhookDepuis(base) { return base ? String(base).replace(/\/+$/, '') + '/webhook/fiche-prodevis-b2c' : ''; }
-  (function () {
-    var q = (location.search.match(/[?&]n8n=([^&]+)/) || [])[1];
-    var base = q ? decodeURIComponent(q) : '';
-    var sansDefaut = /^__/.test(CONFIG.WEBHOOK_URL);
-    if (sansDefaut) CONFIG.WEBHOOK_URL = '';
-    // La mémoire du navigateur ne sert qu'à la version « kit » (sans adresse par défaut)
-    try { if (base) localStorage.setItem('n8n_base', base); else if (sansDefaut) base = localStorage.getItem('n8n_base') || ''; } catch (e) {}
-    if (/^https?:\/\/[^\s]+$/i.test(base)) CONFIG.WEBHOOK_URL = webhookDepuis(base);
-  })();
-
-  /* Rendez-vous agenda (paramètres d'URL ajoutés par le workflow « Suivi RDV → devis ») */
-  var RDV = { event_id: '', date: '', titre: '' };
   var QS = {};
-  try { new URLSearchParams(window.location.search).forEach(function (v, k) { QS[k] = String(v).slice(0, 300); }); } catch (e) { QS = {}; }
+  try { new URLSearchParams(location.search).forEach(function (v, k) { QS[k] = String(v).slice(0, 300); }); } catch (e) {}
+  (function () {
+    var sansDefaut = /^__/.test(CFG.N8N);
+    if (sansDefaut) CFG.N8N = '';
+    var b = QS.n8n || '';
+    try { if (b) localStorage.setItem('n8n_base', b); else if (sansDefaut) b = localStorage.getItem('n8n_base') || ''; } catch (e) {}
+    var m = String(b).match(/^(https?:\/\/[^\/\s?#]+)/i);
+    if (m) CFG.N8N = m[1];
+  })();
+  var API = function (p) { return CFG.N8N + '/webhook/' + p; };
+  var CAT_SECOURS = {"version": "instantané 17/12/2026", "gammes": [{"id": "rec3ZaMxPH8HDfQl5", "ref": "PVC-PORTE-FEN-05", "designation": "Porte-fenêtre PVC 2 vantaux avec soubassement", "categorie": "Porte-fenêtre", "materiau": "PVC", "fournisseur": "Deceuninck", "prix_m2": 186.05, "prix_min": 360, "coef": 1.48, "temps_pose": 3, "taux_horaire": 55, "uw": 1.2, "sw": 0.4, "unite": "u", "std_l": 1200, "std_h": 2150, "source": ""}, {"id": "rec5tkXYWXkj3kxU7", "ref": "KL-PF-ALU-16", "designation": "Porte-fenêtre alu 2 vantaux KL-AIR", "categorie": "Porte-fenêtre", "materiau": "Alu", "fournisseur": "K-Line", "prix_m2": 252.49, "prix_min": 600, "coef": 1.45, "temps_pose": 3.5, "taux_horaire": 55, "uw": 1.3, "sw": 0.42, "unite": "u", "std_l": null, "std_h": null, "source": ""}, {"id": "rec9DSZR6y8BP2WCx", "ref": "KL-PORTE-ALU-03", "designation": "Porte d'entrée monobloc alu 72 mm Graphik", "categorie": "Porte d'entrée", "materiau": "Alu", "fournisseur": "K-Line", "prix_m2": 749.35, "prix_min": 1300, "coef": 1.4, "temps_pose": 4, "taux_horaire": 55, "uw": 1.1, "sw": null, "unite": "u", "std_l": 900, "std_h": 2150, "source": ""}, {"id": "rec9FeCA4OIO81Hxx", "ref": "PVC-OSCILLO-015", "designation": "Fenêtre PVC 1 vantail oscillo-battant ThermoFibra", "categorie": "Fenêtre", "materiau": "PVC", "fournisseur": "Deceuninck", "prix_m2": 276.32, "prix_min": 160, "coef": 1.52, "temps_pose": 1.8, "taux_horaire": 55, "uw": 1.15, "sw": 0.45, "unite": "u", "std_l": 950, "std_h": 800, "source": ""}, {"id": "recAks26WWQFrWKhS", "ref": "BOIS-FEN-CHENE-06", "designation": "Fenêtre bois chêne de France gueule-de-loup", "categorie": "Fenêtre", "materiau": "Bois", "fournisseur": "Atelier Michel (Fabrication)", "prix_m2": 533.33, "prix_min": 550, "coef": 1.6, "temps_pose": 3.5, "taux_horaire": 60, "uw": 1.3, "sw": 0.4, "unite": "u", "std_l": 1350, "std_h": 1000, "source": ""}, {"id": "recDYxeWJpIqAgMwk", "ref": "KL-BAIE-GALAND-14", "designation": "Baie alu à galandage 1 vantail KL-AIR", "categorie": "Baie vitrée", "materiau": "Alu", "fournisseur": "K-Line", "prix_m2": 347.29, "prix_min": 900, "coef": 1.5, "temps_pose": 5, "taux_horaire": 55, "uw": 1.4, "sw": 0.44, "unite": "u", "std_l": 1500, "std_h": 2150, "source": ""}, {"id": "recFn9ntDqGUqeDxf", "ref": "BA-FEN-MILLET-17", "designation": "Fenêtre mixte bois-alu 2 vantaux", "categorie": "Fenêtre", "materiau": "Bois-Alu", "fournisseur": "Millet Portes & Fenêtres", "prix_m2": 506.17, "prix_min": 600, "coef": 1.5, "temps_pose": 3.5, "taux_horaire": 55, "uw": 1.2, "sw": 0.42, "unite": "u", "std_l": null, "std_h": null, "source": ""}, {"id": "recQXrP4IAdzL26e7", "ref": "VR-SOLAIRE-BUB-08", "designation": "Volet roulant solaire ID4 autonome alu extrudé", "categorie": "Volet roulant", "materiau": "Alu", "fournisseur": "Bubendorff", "prix_m2": 250, "prix_min": 280, "coef": 1.45, "temps_pose": 1.5, "taux_horaire": 55, "uw": 0.22, "sw": null, "unite": "u", "std_l": 1200, "std_h": 1200, "source": ""}, {"id": "recTKg1DT04mquLhS", "ref": "KL-FEN-ALU-01", "designation": "Fenêtre 2 vantaux ouvrant caché KL-AIR", "categorie": "Fenêtre", "materiau": "Alu", "fournisseur": "K-Line", "prix_m2": 365.22, "prix_min": 300, "coef": 1.45, "temps_pose": 2.5, "taux_horaire": 55, "uw": 1.3, "sw": 0.42, "unite": "u", "std_l": 1150, "std_h": 1000, "source": ""}, {"id": "recXgT7xNDZAVJhGo", "ref": "BOIS-FEN-MELEZE-13", "designation": "Fenêtre bois mélèze ouvrant 68 mm", "categorie": "Fenêtre", "materiau": "Bois", "fournisseur": "Millet Portes & Fenêtres", "prix_m2": 382.45, "prix_min": 450, "coef": 1.48, "temps_pose": 3, "taux_horaire": 55, "uw": 1.25, "sw": 0.41, "unite": "u", "std_l": 1450, "std_h": 1100, "source": ""}, {"id": "rechUfhWzqxIDYT4g", "ref": "BOIS-PORTE-MASSIF-07", "designation": "Porte d'entrée chêne massif fermette isolée", "categorie": "Porte d'entrée", "materiau": "Bois", "fournisseur": "Atelier Michel (Fabrication)", "prix_m2": 868.22, "prix_min": 1500, "coef": 1.55, "temps_pose": 5, "taux_horaire": 60, "uw": 1.25, "sw": null, "unite": "u", "std_l": 900, "std_h": 2150, "source": ""}, {"id": "reclAc66ltafde1Qm", "ref": "KL-BAIE-ALU-02", "designation": "Baie coulissante 2 vantaux alu à rupture thermique", "categorie": "Baie vitrée", "materiau": "Alu", "fournisseur": "K-Line", "prix_m2": 217.05, "prix_min": 700, "coef": 1.5, "temps_pose": 4.5, "taux_horaire": 55, "uw": 1.4, "sw": 0.45, "unite": "u", "std_l": 2100, "std_h": 2150, "source": ""}, {"id": "recltffEBZPKLkimq", "ref": "PVC-FEN-CONF-04", "designation": "Fenêtre PVC 2 vantaux Elegant ThermoFibra", "categorie": "Fenêtre", "materiau": "PVC", "fournisseur": "Deceuninck", "prix_m2": 193.33, "prix_min": 180, "coef": 1.5, "temps_pose": 2, "taux_horaire": 55, "uw": 1.15, "sw": 0.45, "unite": "u", "std_l": 1250, "std_h": 1200, "source": ""}, {"id": "recoA9dyCS8VP2pZb", "ref": "VR-ELEC-SOMFY-09", "designation": "Volet roulant motorisé radio io caisson bloc-baie", "categorie": "Volet roulant", "materiau": "Alu", "fournisseur": "Somfy / Bubendorff", "prix_m2": 108.53, "prix_min": 330, "coef": 1.45, "temps_pose": 2, "taux_horaire": 55, "uw": 0.25, "sw": null, "unite": "u", "std_l": 2100, "std_h": 2150, "source": ""}], "options": [{"id": "rec1cZJxCyATFHVsb", "nom": "Moustiquaire enroulable", "type": "Accessoire", "supplement": 110, "compatible": ["Fenêtre", "Porte-fenêtre"], "ameliore_uw": false}, {"id": "rec7ONoA2GmKXFHfi", "nom": "Poignée de sécurité à clé", "type": "Accessoire", "supplement": 25, "compatible": ["Fenêtre", "Porte-fenêtre"], "ameliore_uw": false}, {"id": "rec7RdmlW99lscz5A", "nom": "Serrure 5 points automatique", "type": "Accessoire", "supplement": 120, "compatible": ["Porte d'entrée"], "ameliore_uw": false}, {"id": "recHfVH9igRZQPWVe", "nom": "Vitrage feuilleté sécurité 44.2", "type": "Vitrage", "supplement": 70, "compatible": ["Fenêtre", "Porte-fenêtre", "Baie vitrée"], "ameliore_uw": false}, {"id": "recPOGoRbmMLck12D", "nom": "Double vitrage 4/16/4 argon (standard)", "type": "Vitrage", "supplement": 0, "compatible": ["Fenêtre", "Porte-fenêtre", "Baie vitrée"], "ameliore_uw": false}, {"id": "recQ9E8vGeVB89BhG", "nom": "Couleur RAL 7016 gris anthracite (2 faces)", "type": "Couleur", "supplement": 60, "compatible": ["Fenêtre", "Porte-fenêtre", "Baie vitrée", "Porte d'entrée", "Volet roulant"], "ameliore_uw": false}, {"id": "recd1tqnvSrbDl2kz", "nom": "Seuil PMR alu (accessibilité)", "type": "Accessoire", "supplement": 90, "compatible": ["Porte-fenêtre", "Porte d'entrée", "Baie vitrée"], "ameliore_uw": false}, {"id": "reco4t7qYmKJvIqdM", "nom": "Bicoloration (intérieur blanc / extérieur RAL)", "type": "Couleur", "supplement": 85, "compatible": ["Fenêtre", "Porte-fenêtre", "Baie vitrée", "Porte d'entrée"], "ameliore_uw": false}, {"id": "recoAXBwkVEk8bLjz", "nom": "Ouverture oscillo-battante", "type": "Ouverture", "supplement": 45, "compatible": ["Fenêtre", "Porte-fenêtre"], "ameliore_uw": false}, {"id": "recq8TYpW7DfPX8ND", "nom": "Triple vitrage 4/12/4/12/4", "type": "Vitrage", "supplement": 95, "compatible": ["Fenêtre", "Porte-fenêtre", "Baie vitrée"], "ameliore_uw": true}, {"id": "recrYD6ErDHBB0not", "nom": "Petits bois intégrés au vitrage", "type": "Accessoire", "supplement": 55, "compatible": ["Fenêtre", "Porte-fenêtre"], "ameliore_uw": false}, {"id": "recwpybMiB1CYr8SK", "nom": "Motorisation radio io + point de commande", "type": "Motorisation", "supplement": 180, "compatible": ["Volet roulant"], "ameliore_uw": false}], "fournisseurs": [{"nom": "Atelier Michel (Fabrication)", "actif": false, "remise": 0, "fin": ""}, {"nom": "Deceuninck", "actif": true, "remise": 0.05, "fin": "2026-12-31"}, {"nom": "K-Line", "actif": true, "remise": 0.08, "fin": "2026-12-31"}, {"nom": "Bubendorff", "actif": true, "remise": 0.06, "fin": "2026-12-31"}, {"nom": "Somfy / Bubendorff", "actif": true, "remise": 0.06, "fin": "2026-12-31"}, {"nom": "Millet Portes & Fenêtres", "actif": false, "remise": 0, "fin": "2026-06-30"}], "regles": [{"code": "MAJ-CHNT-DEPOSE-07", "majoration": "25,0%"}, {"code": "MAJ-CHNT-ACCES-08", "majoration": "15,0%"}, {"code": "MAJ-CHNT-CENTRE-09", "majoration": "10,0%"}], "entreprise": {"nom": "Les Ateliers Michel", "taux_horaire": 55, "acompte": 0.3, "validite": 30}};
 
-  var OPTIONS = {
-    type_batiment: [
-      { v: 'Maison', i: '🏠' }, { v: 'Appartement', i: '🏢' }, { v: 'Local professionnel', i: '🏭' },
-      { v: 'Immeuble', i: '🏙️' }, { v: 'Marché Public / Armée', i: '🛡️' }
-    ],
-    logement: [{ v: 'oui', l: 'Oui', s: 'Plus de 2 ans' }, { v: 'non', l: 'Non', s: 'Moins de 2 ans' }, { v: 'a_confirmer', l: 'À confirmer' }],
-    etage: ['RDC', '1er', '2e', '3e', '4e+', 'Sous-sol'],
-    fournisseur: ['Deceuninck', 'K-Line', 'Millet', 'Bubendorff', 'Fabrication Atelier Chêne', 'Mixte / À arbitrer'],
-    type_intervention: ['Dépose totale', 'Pose en rénovation', 'Pose en neuf', 'Agencement sur mesure'],
-    couleur: [
-      { v: 'RAL 9016', l: 'RAL 9016', s: 'Blanc', c: '#F1F0EA' },
-      { v: 'RAL 7016', l: 'RAL 7016', s: 'Gris Anthracite', c: '#383E42' },
-      { v: 'RAL 9005', l: 'RAL 9005', s: 'Noir Sablé', c: '#0E0E10' },
-      { v: 'Chêne Doré / Naturel', l: 'Chêne', s: 'Doré / Naturel', c: 'linear-gradient(135deg,#C8955A,#8A5A2B)' },
-      { v: 'Bicolore', l: 'Bicolore', s: 'Blanc int. / Couleur ext.', c: 'linear-gradient(135deg,#F1F0EA 50%,#383E42 50%)' },
-      { v: 'Autre code RAL', l: 'Autre', s: 'Code RAL à saisir', c: 'conic-gradient(#E53935,#FDD835,#43A047,#1E88E5,#8E24AA,#E53935)' }
-    ],
-    vitrage: [
-      { v: 'Double vitrage thermique standard (Uw ≤ 1,3)', l: 'Double vitrage thermique', s: 'Standard · Uw ≤ 1,3' },
-      { v: 'Triple vitrage', l: 'Triple vitrage' },
-      { v: 'Vitrage acoustique renforcé', l: 'Acoustique renforcé' },
-      { v: "Vitrage retardateur d'effraction SP10", l: 'Retardateur effraction', s: 'SP10' },
-      { v: 'Vitrage dépoli / granité', l: 'Dépoli / granité' }
-    ],
-    finition: ['Standard', 'Poignée Secustik', 'Seuil PMR encastré', 'Volet roulant intégré', 'Petits bois incorporés'],
-    nb_poseurs: ['1', '2', '3', '4'],
-    manutention: [
-      { v: 'Aucun' }, { v: 'Échafaudage' }, { v: 'Nacelle' }, { v: 'Robot ventouse' },
-      { v: 'Location grue hors charge - 1400 €', l: 'Grue hors charge', s: 'Location 1 400 €' }
-    ]
-  };
-
-  // Uniquement les types présents dans la grille fournisseurs : un ouvrage hors catalogue
-  // ne peut pas être chiffré par l'agent.
-  var OUVRAGES = ['Fenêtre', 'Porte-fenêtre', 'Baie coulissante', "Porte d'entrée", 'Volet roulant', 'Agencement / placard'];
-  var FOURN_OUV = ['Comme le fournisseur préféré', 'Deceuninck', 'K-Line', 'Millet', 'Bubendorff', 'Fabrication Atelier Chêne'];
-
-  var EXEMPLES = [
-    {
-      nom: 'MOREAU', prenom: 'Julie', tel: '06 00 00 00 01', email: 'julie.moreau@exemple.fr', adresse: '12 Rue des Lilas 49000 Angers',
-      bat: 'Maison', logement: 'oui', etage: 'RDC', interv: 'Dépose totale', four: 'Deceuninck', couleur: 'RAL 9016',
-      notes: '2 fenêtres PVC blanches 1230 × 1180 mm, dépose comprise. Allège à recontrôler côté cuisine.',
-      ouv: [{ type: 'Fenêtre', prec: '2 vantaux', q: 2, l: 1230, h: 1180 }]
-    },
-    {
-      nom: 'GAUDIN', prenom: 'Pierre', tel: '06 00 00 00 02', email: 'pierre.gaudin@exemple.fr', adresse: '5 Rue du Bocage 49240 Avrillé',
-      bat: 'Appartement', logement: 'oui', etage: '3e', sansAsc: true, interv: 'Pose en rénovation', four: 'K-Line', couleur: 'RAL 7016',
-      notes: 'Porte-fenêtre séjour 1200 x 2150 mm avec volet roulant motorisé radio. 3e étage sans ascenseur.',
-      ouv: [{ type: 'Porte-fenêtre', prec: 'séjour', q: 1, l: 1200, h: 2150 }, { type: 'Volet roulant', prec: 'motorisé radio', q: 1, l: 1200, h: 2150 }]
-    }
-  ];
-
-  /* ========================================================= */
+  /* ======================= OUTILS ======================= */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var esc = function (s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  var esc = function (s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var num = function (v) { var n = parseFloat(String(v === undefined || v === null ? '' : v).replace(',', '.')); return isNaN(n) ? null : n; };
+  var eur = function (n) { return (Number(n) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
+  var h1 = function (n) { return String(Math.round((Number(n) || 0) * 10) / 10).replace('.', ','); };
+  var toastT;
+  function toast(m, bad) { var t = $('#toast'); t.textContent = m; t.className = 'on' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(function () { t.className = ''; }, bad ? 5500 : 3200); }
+  function getK(o, k) { return k.split('.').reduce(function (a, p) { return a == null ? undefined : a[p]; }, o); }
+  function setK(o, k, v) { var p = k.split('.'), l = p.pop(); var t = p.reduce(function (a, x) { if (a[x] == null) a[x] = {}; return a[x]; }, o); t[l] = v; }
+  function postData(path, data, files) {
+    var fd = new FormData();
+    fd.append('data', JSON.stringify(data));
+    (files || []).forEach(function (f) { fd.append(f[0], f[1], f[2]); });
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, CFG.TIMEOUT);
+    return fetch(API(path), { method: 'POST', body: fd, signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
+      clearTimeout(to);
+      return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} if (!r.ok || !j) throw new Error(r.status === 404 ? 'Service introuvable (404) : le workflow « API formulaire » est-il publié ?' : 'Réponse invalide du serveur (' + r.status + ')'); return j; });
     });
-  };
-  var form = $('#f');
-  var dirty = false, sending = false, step = 0;
+  }
+  function getJson(path) { return fetch(API(path)).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 
-  /* ---------- Toast ---------- */
-  var toastTimer;
-  function toast(msg, bad) {
-    var t = $('#toast');
-    t.textContent = msg;
-    t.className = 'on' + (bad ? ' bad' : '');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.className = ''; }, bad ? 5000 : 3200);
+  /* ======================= ÉTAT ======================= */
+  function etatVide() {
+    return {
+      dossier_id: '', version: 0, notes: '',
+      client: { nom: '', telephone: '', email: '' },
+      chantier: { adresse: '', lat: null, lon: null, batiment: 'Maison', logement: 'a_confirmer', etage: 0, sans_ascenseur: false, intervention: 'Dépose totale', acces: '', acces_difficile: false, centre_ville: false },
+      ouvrages: [],
+      logistique: { heures_pose: null, heures_depose: null, heures_manuel: false, poseurs: 2, frais_annexes: 0, materiel: '', materiel_lourd: false, grue: false, vehicules: 0, grand_deplacement: 0 },
+      trajet: { aller_min: null, aller_km: null, source: '', manuel: false },
+      remise_pct: 0, commentaire: '', alertes_ia: [], rdv: { event_id: '', date: '', titre: '' },
+      valide: false, devis: null
+    };
+  }
+  var S = etatVide();
+  var CAT = CAT_SECOURS, catEnLigne = false, fiche = null, ficheSig = '', ficheLocale = false, step = 0, media = { sig: '', res: null };
+
+  /* ======================= CATALOGUE ======================= */
+  var MAT = { 'PVC': 'PVC', 'Alu': 'aluminium', 'Bois': 'bois', 'Bois-Alu': 'bois-alu' };
+  var ORDRE = ['Fenêtre PVC', 'Baie aluminium', 'Porte-fenêtre PVC', 'Volet roulant'];
+  function produitDe(g) { if (g.categorie === 'Volet roulant') return 'Volet roulant'; var m = MAT[g.materiau] || (g.materiau || '').toLowerCase(); return (g.categorie === 'Baie vitrée' ? 'Baie' : g.categorie) + (m ? ' ' + m : ''); }
+  function produits() {
+    var p = []; CAT.gammes.forEach(function (g) { var x = produitDe(g); if (p.indexOf(x) < 0) p.push(x); });
+    return p.sort(function (a, b) { var ia = ORDRE.indexOf(a), ib = ORDRE.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'fr'); });
+  }
+  function fourn(nom) { return CAT.fournisseurs.filter(function (f) { return f.nom === nom; })[0] || {}; }
+  function catalogues(prod) {
+    var l = []; CAT.gammes.forEach(function (g) { if (produitDe(g) === prod && l.indexOf(g.fournisseur) < 0) l.push(g.fournisseur); });
+    return l.sort(function (a, b) { var fa = fourn(a), fb = fourn(b); return (fb.actif ? 1 : 0) - (fa.actif ? 1 : 0) || (fb.remise || 0) - (fa.remise || 0); });
+  }
+  function gammesDe(prod, four) { return CAT.gammes.filter(function (g) { return produitDe(g) === prod && g.fournisseur === four; }); }
+  function gamme(id) { return CAT.gammes.filter(function (g) { return g.id === id; })[0] || null; }
+  function choisirGamme(o) {
+    var l = gammesDe(o.produit, o.fournisseur);
+    if (!l.length) { o.gamme_id = ''; return; }
+    if (!o.gamme_manuel || !l.some(function (g) { return g.id === o.gamme_id; })) {
+      var L = num(o.largeur_mm), H = num(o.hauteur_mm);
+      l.sort(function (a, b) {
+        var da = a.std_l && L ? Math.abs(a.std_l * a.std_h - L * H) : 1e12, db = b.std_l && L ? Math.abs(b.std_l * b.std_h - L * H) : 1e12; return da - db;
+      });
+      o.gamme_id = l[0].id;
+    }
+  }
+  function nouvelOuvrage(d) {
+    d = d || {};
+    var prod = d.produit && produits().indexOf(d.produit) >= 0 ? d.produit : produits()[0];
+    var o = { produit: prod, quantite: d.quantite || 1, largeur_mm: d.largeur_mm || '', hauteur_mm: d.hauteur_mm || '', finition: d.finition || '', tva: '', tva_auto: true, fournisseur: '', gamme_id: '', gamme_manuel: false, sur_mesure: !!d.sur_mesure, prix_indicatif: d.prix_indicatif || '', options: {}, option_ids: [], options_ht: 0, options_auto: true, options_manuel_ht: 0, source: d.source || '' };
+    o.fournisseur = catalogues(prod)[0] || '';
+    choisirGamme(o);
+    return o;
+  }
+  function relPourCalcul() {
+    return {
+      dossier_id: S.dossier_id, version: S.version, client: S.client, chantier: S.chantier, notes: S.notes,
+      ouvrages: S.ouvrages.map(function (o) { return Object.assign({}, o, { tva: o.tva_auto ? '' : o.tva }); }),
+      logistique: S.logistique.heures_manuel ? S.logistique : Object.assign({}, S.logistique, { heures_pose: null, heures_depose: null }),
+      trajet: S.trajet, remise_pct: S.remise_pct, commentaire: S.commentaire, alertes_ia: S.alertes_ia, rdv: S.rdv
+    };
   }
 
-  /* ---------- QCM (chips) ---------- */
-  function opt(o) { return typeof o === 'string' ? { v: o } : o; }
-  function syncChips(el) {
-    $$('label.chip', el).forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); });
+  /* ======================= RENDU : CHAMPS LIÉS ======================= */
+  function syncChamps() {
+    $$('[data-k]').forEach(function (el) {
+      var v = getK(S, el.dataset.k);
+      if (el.type === 'checkbox') el.checked = !!v;
+      else if (document.activeElement !== el) el.value = v === null || v === undefined ? '' : v;
+    });
   }
-  $$('.chips').forEach(function (el) {
-    var name = el.dataset.name;
-    var multi = el.hasAttribute('data-multi');
-    var defs = (el.dataset.default || '').split('|');
-    OPTIONS[name].map(opt).forEach(function (o) {
-      var lab = document.createElement('label');
-      lab.className = 'chip';
-      lab.innerHTML =
-        '<input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + esc(o.v) + '"' +
-        (defs.indexOf(o.v) >= 0 ? ' checked' : '') + '>' +
-        (o.c ? '<span class="sw" style="background:' + o.c + '" aria-hidden="true"></span>' : '') +
-        (o.i ? '<span class="ic" aria-hidden="true">' + o.i + '</span>' : '') +
-        '<span class="cl"><b>' + esc(o.l || o.v) + '</b>' + (o.s ? '<small>' + esc(o.s) + '</small>' : '') + '</span>';
-      el.appendChild(lab);
-    });
-    el.addEventListener('change', function (e) {
-      var t = e.target;
-      if (t.name !== name) return;
-      var ex = el.dataset.exclusive;
-      if (multi && ex) {
-        if (t.checked) {
-          $$('input', el).forEach(function (i) {
-            if (t.value === ex ? i !== t : i.value === ex) i.checked = false;
-          });
-        }
-        if (!$$('input:checked', el).length) {
-          var x = $$('input', el).filter(function (i) { return i.value === ex; })[0];
-          if (x) x.checked = true;
-        }
-      }
-      syncChips(el);
-      clearErr(el);
-      if (name === 'couleur') onCouleur();
-      updateSummary();
-    });
-    syncChips(el);
+  document.addEventListener('change', function (e) {
+    var el = e.target, k = el.dataset && el.dataset.k;
+    if (!k) return;
+    var v = el.type === 'checkbox' ? el.checked : el.type === 'number' ? num(el.value) : el.value;
+    if (k === 'logistique.heures_pose' || k === 'logistique.heures_depose') S.logistique.heures_manuel = true;
+    if (k === 'trajet.aller_min' || k === 'trajet.aller_km') { S.trajet.manuel = true; S.trajet.source = 'saisi par le commercial'; }
+    if (k === 'chantier.etage') v = v === null ? 0 : Math.round(v);
+    if (k === 'logistique.poseurs') v = Math.max(1, Math.round(v || 2));
+    setK(S, k, v);
+    if (k === 'chantier.logement') S.ouvrages.forEach(function (o) { if (o.tva_auto) o.tva = ''; });
+    majTout();
   });
 
-  function val(name) { var i = $('input[name="' + name + '"]:checked'); return i ? i.value : ''; }
-  function vals(name) { return $$('input[name="' + name + '"]:checked').map(function (i) { return i.value; }); }
-  function setChip(name, v) {
-    $$('input[name="' + name + '"]').forEach(function (i) { i.checked = (i.value === v); });
-    var el = $('.chips[data-name="' + name + '"]'); if (el) syncChips(el);
-  }
-  function labelOf(name, v) {
-    var o = OPTIONS[name].map(opt).filter(function (x) { return x.v === v; })[0];
-    if (!o) return v;
-    return o.l && o.s ? o.l + ' ' + o.s : (o.l || v);
-  }
-
-  function onCouleur() {
-    var c = val('couleur');
-    $('#c-bico').hidden = c !== 'Bicolore';
-    $('#c-autre').hidden = c !== 'Autre code RAL';
-  }
-
-  /* ---------- Erreurs ---------- */
-  function fieldOf(el) { return el.closest('[data-field]'); }
-  function showErr(el, msg) {
-    var f = fieldOf(el);
-    if (!f) return;
-    f.classList.add('has-err');
-    var p = f.querySelector(':scope > .err') || f.querySelector('.err');
-    if (p) { p.textContent = msg; p.classList.add('on'); }
-    if (el.matches('input,select,textarea')) el.setAttribute('aria-invalid', 'true');
-  }
-  function clearErr(el) {
-    var f = fieldOf(el);
-    if (!f) return;
-    f.classList.remove('has-err');
-    $$('.err', f).forEach(function (p) { p.textContent = ''; p.classList.remove('on'); });
-    $$('[aria-invalid]', f).forEach(function (i) { i.removeAttribute('aria-invalid'); });
-  }
-  form.addEventListener('input', function (e) {
-    dirty = true;
-    if (e.target.matches('input,select,textarea')) clearErr(e.target);
-    updateSummary();
-  });
-
-  /* ---------- Adresse : autocomplétion Base Adresse Nationale (Géoplateforme IGN) ---------- */
-  var ADR_API = 'https://data.geopf.fr/geocodage/search';
-  var adrIn = $('#adresse'), adrList = $('#adr-list'), adrOkP = $('#adr-ok');
-  var adrSel = null;
-  var adrApiUp = null;
-  var adrTimer = null, adrSeq = 0, adrItems = [], adrIdx = -1;
-  function adrClose() { adrList.hidden = true; adrList.innerHTML = ''; adrIn.setAttribute('aria-expanded', 'false'); adrIdx = -1; }
-  function adrPick(f) {
-    var pr = f.properties;
-    adrSel = { label: pr.label, lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], citycode: pr.citycode || '' };
-    adrIn.value = pr.label;
-    adrOkP.textContent = '✓ Adresse reconnue';
-    adrOkP.hidden = false;
-    clearErr(adrIn);
-    adrClose();
-  }
-  function adrRender() {
-    adrList.innerHTML = adrItems.map(function (f, i) {
-      var pr = f.properties;
-      return '<li role="option" data-i="' + i + '"' + (i === adrIdx ? ' class="on"' : '') + '>' + esc(pr.name || pr.label) + '<small>' + esc((pr.postcode || '') + ' ' + (pr.city || '')) + '</small></li>';
+  /* ======================= OUVRAGES ======================= */
+  function renderOuvrages() {
+    var box = $('#ouvrages');
+    if (!S.ouvrages.length) S.ouvrages.push(nouvelOuvrage());
+    var prods = produits();
+    box.innerHTML = S.ouvrages.map(function (o, i) {
+      var g = gamme(o.gamme_id), cats = catalogues(o.produit), gs = gammesDe(o.produit, o.fournisseur);
+      var tvaS = AM_CALC.tvaSuggeree(CAT, g, S.chantier.logement);
+      var tva = o.tva_auto ? tvaS : o.tva;
+      var best = cats[0];
+      var pu = g ? AM_CALC.prixUnitaire(g, { largeur_mm: o.largeur_mm, hauteur_mm: o.hauteur_mm, options_ht: 0 }) : 0;
+      var pf = (fiche && fiche.lignes && fiche.lignes[i]) || null;
+      return '<div class="card ouv-c" data-i="' + i + '"><div class="ouv-h"><b>Ouvrage ' + (i + 1) + (o.source ? ' <span class="badge or">' + esc(o.source) + '</span>' : '') + '</b>' + (S.ouvrages.length > 1 ? '<button type="button" class="x" data-del="' + i + '" aria-label="Supprimer l\'ouvrage ' + (i + 1) + '">✕</button>' : '') + '</div>' +
+        '<div class="f"><label>Produit</label><select data-o="produit">' + prods.map(function (p) { return '<option' + (p === o.produit ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="grid3"><div class="f"><label>Quantité</label><input type="number" data-o="quantite" inputmode="numeric" min="1" max="50" step="1" value="' + esc(o.quantite) + '"></div>' +
+        '<div class="f"><label>Largeur · mm</label><input type="number" data-o="largeur_mm" inputmode="numeric" min="200" max="6000" step="1" value="' + esc(o.largeur_mm) + '"></div>' +
+        '<div class="f"><label>Hauteur · mm</label><input type="number" data-o="hauteur_mm" inputmode="numeric" min="200" max="6000" step="1" value="' + esc(o.hauteur_mm) + '"></div></div>' +
+        '<div class="grid2"><div class="f"><label>Finition</label><input type="text" data-o="finition" maxlength="80" value="' + esc(o.finition) + '"></div>' +
+        '<div class="f"><label>TVA indicative</label><select data-o="tva">' + ['5,5 %', '10 %', '20 %'].map(function (t) { return '<option' + (t === tva ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div></div>' +
+        '<div class="f"><label>Catalogue</label><select data-o="fournisseur">' + cats.map(function (c) { var f = fourn(c); return '<option value="' + esc(c) + '"' + (c === o.fournisseur ? ' selected' : '') + '>' + esc(c) + (c === best && f.actif ? ' ★ Préféré' : '') + (f.actif === false && !/atelier/i.test(c) ? ' · hors accord' : '') + '</option>'; }).join('') + '</select></div>' +
+        (gs.length > 1 ? '<div class="f"><label>Gamme</label><select data-o="gamme_id">' + gs.map(function (x) { return '<option value="' + x.id + '"' + (x.id === o.gamme_id ? ' selected' : '') + '>' + esc(x.designation) + '</option>'; }).join('') + '</select></div>' : '') +
+        '<p class="std">' + (g ? esc(g.designation) + (g.std_l ? ' · Standard ' + g.std_l + ' × ' + g.std_h + ' mm' : ' · prix au m²') : 'Aucune gamme au catalogue') + '</p>' +
+        '<label class="chk inline"><input type="checkbox" data-o="sur_mesure"' + (o.sur_mesure ? ' checked' : '') + '> Demander du sur-mesure</label>' +
+        (o.sur_mesure ? '<div class="warnbox">Sur-mesure · prix fournisseur à confirmer</div><div class="f"><label>Prix indicatif unitaire HT · suggestion ' + eur(pu) + ' si 0</label><input type="number" data-o="prix_indicatif" inputmode="decimal" min="0" step="1" value="' + esc(o.prix_indicatif) + '"></div>' : '') +
+        '<p class="prix">' + eur(o.sur_mesure && num(o.prix_indicatif) > 0 ? num(o.prix_indicatif) : pu) + ' HT / unité' + (o.sur_mesure ? ' · indicatif' : '') + (pf && pf.accord ? ' · <span style="font-weight:500;color:var(--mut)">' + esc(pf.accord) + '</span>' : '') + '</p></div>';
     }).join('');
-    adrList.hidden = !adrItems.length;
-    adrIn.setAttribute('aria-expanded', adrItems.length ? 'true' : 'false');
   }
-  function adrFetch(q) {
-    return fetch(ADR_API + '?index=address&autocomplete=1&limit=5&q=' + encodeURIComponent(q))
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) { adrApiUp = true; return (d.features || []).filter(function (f) { return /housenumber|street|locality/.test(f.properties.type); }); });
+  $('#ouvrages').addEventListener('change', function (e) {
+    var el = e.target, k = el.dataset.o; if (!k) return;
+    var c = el.closest('[data-i]'), o = S.ouvrages[+c.dataset.i];
+    var v = el.type === 'checkbox' ? el.checked : el.type === 'number' ? num(el.value) : el.value;
+    o[k] = v;
+    if (k === 'produit') { o.fournisseur = catalogues(v)[0] || ''; o.gamme_manuel = false; o.options = {}; o.options_auto = true; }
+    if (k === 'fournisseur') o.gamme_manuel = false;
+    if (k === 'gamme_id') o.gamme_manuel = true;
+    if (k === 'tva') o.tva_auto = false;
+    if (k !== 'gamme_id') choisirGamme(o);
+    majTout(); refocus('#ouvrages', c.dataset.i, 'data-o', k, renderOuvrages);
+  });
+  $('#ouvrages').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-del]'); if (!b) return;
+    S.ouvrages.splice(+b.dataset.del, 1); majTout();
+  });
+  $('#add-ouv').addEventListener('click', function () { S.ouvrages.push(nouvelOuvrage()); majTout(); var l = $$('.ouv-c'); if (l.length) l[l.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+
+  /* ======================= OPTIONS ======================= */
+  var VITRAGES = ['Double', 'Triple', 'Acoustique', 'Sans vitrage'], OUVERTURES = ['Battante', 'Coulissante', 'Fixe', 'Oscillo-battante', 'Sans objet'], MOTEURS = ['Aucune', 'Filaire', 'Radio', 'Solaire'];
+  function optCompat(g) { return CAT.options.filter(function (x) { return !g || !x.compatible.length || x.compatible.indexOf(g.categorie) >= 0; }); }
+  function trouverOpt(g, type, re) { return optCompat(g).filter(function (x) { return x.type === type && re.test(x.nom); })[0] || null; }
+  function optionsAuto(o, g) {
+    var op = o.options || {}, ids = [], manque = [];
+    var add = function (x, lib) { if (x) ids.push(x.id); else if (lib) manque.push(lib); };
+    if (op.vitrage === 'Triple') add(trouverOpt(g, 'Vitrage', /triple/i), 'vitrage triple');
+    else if (op.vitrage === 'Double') add(trouverOpt(g, 'Vitrage', /double/i));
+    else if (op.vitrage === 'Acoustique') manque.push('vitrage acoustique');
+    if (op.ouverture === 'Oscillo-battante' && !/oscillo/i.test(g ? g.designation : '')) add(trouverOpt(g, 'Ouverture', /oscillo/i), 'ouverture oscillo-battante');
+    if (/7016/.test(op.coloris || '')) add(trouverOpt(g, 'Couleur', /7016/));
+    else if (/bicolo|bi-colo/i.test(op.coloris || '')) add(trouverOpt(g, 'Couleur', /bicolo/i));
+    if (op.motorisation === 'Radio') add(trouverOpt(g, 'Motorisation', /radio/i), 'motorisation radio');
+    else if (op.motorisation === 'Filaire' || op.motorisation === 'Solaire') manque.push('motorisation ' + op.motorisation.toLowerCase());
+    if (op.accessoire && /^rec/.test(op.accessoire)) ids.push(op.accessoire);
+    var sum = ids.reduce(function (s, id) { var x = CAT.options.filter(function (y) { return y.id === id; })[0]; return s + (x ? Number(x.supplement) || 0 : 0); }, 0);
+    return { ids: ids, sum: Math.round(sum * 100) / 100, manque: manque };
   }
-  function adrSearch(q) {
-    var seq = ++adrSeq;
-    adrFetch(q).then(function (items) {
-      if (seq !== adrSeq) return;
-      adrItems = items; adrIdx = -1; adrRender();
-    }).catch(function () { if (adrApiUp === null) adrApiUp = false; adrClose(); });
+  function appliquerOptions() {
+    S.ouvrages.forEach(function (o) {
+      var g = gamme(o.gamme_id); if (!g) return;
+      o.options = o.options || {};
+      if (o.options.uw === undefined) o.options.uw = g.uw === null || g.uw === undefined ? '' : String(g.uw).replace('.', ',');
+      if (o.options.sw === undefined) o.options.sw = g.sw === null || g.sw === undefined ? '' : String(g.sw).replace('.', ',');
+      if (o.options.coloris === undefined) o.options.coloris = o.finition || '';
+      var a = optionsAuto(o, g);
+      o.option_ids = a.ids; o.options_manque = a.manque;
+      if (o.options_auto) { o.options_ht = a.sum; o.options_manuel_ht = 0; }
+      else o.options_manuel_ht = Math.max(0, Math.round(((Number(o.options_ht) || 0) - a.sum) * 100) / 100);
+      o.options_catalogue_ht = a.sum;
+    });
   }
+  function sel(k, list, v) { return '<select data-p="' + k + '">' + list.map(function (x) { return '<option' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>'; }
+  function renderOptions() {
+    $('#options').innerHTML = S.ouvrages.map(function (o, i) {
+      var g = gamme(o.gamme_id); if (!g) return '';
+      var op = o.options || {};
+      var acc = optCompat(g).filter(function (x) { return x.type === 'Accessoire'; });
+      var tva = o.tva_auto ? AM_CALC.tvaSuggeree(CAT, g, S.chantier.logement) : o.tva;
+      var f = fourn(g.fournisseur);
+      return '<div class="card" data-i="' + i + '"><h2>' + esc(o.produit) + '<span class="vers">' + (i + 1) + '/' + S.ouvrages.length + '</span></h2>' +
+        '<p class="d" style="margin-bottom:2px"><b style="color:var(--ink)">' + esc(o.largeur_mm) + ' × ' + esc(o.hauteur_mm) + ' mm</b></p>' +
+        '<p class="d">' + esc(g.fournisseur) + (f.actif ? ' · Fournisseur préféré' : '') + ' · ' + esc(o.quantite) + ' unité(s) · ' + esc(g.designation) + '</p>' +
+        '<div class="grid2"><div class="f"><label>Vitrage</label>' + sel('vitrage', VITRAGES, op.vitrage || 'Double') + '</div>' +
+        '<div class="f"><label>Ouverture</label>' + sel('ouverture', OUVERTURES, op.ouverture || (g.categorie === 'Baie vitrée' ? 'Coulissante' : g.categorie === 'Volet roulant' ? 'Sans objet' : /oscillo/i.test(g.designation) ? 'Oscillo-battante' : 'Battante')) + '</div>' +
+        '<div class="f"><label>Coloris / RAL</label><input type="text" data-p="coloris" maxlength="60" value="' + esc(op.coloris) + '"></div>' +
+        '<div class="f"><label>Quincaillerie</label><input type="text" data-p="quincaillerie" maxlength="80" value="' + esc(op.quincaillerie || '') + '"></div>' +
+        '<div class="f"><label>Motorisation</label>' + sel('motorisation', MOTEURS, op.motorisation || 'Aucune') + '</div>' +
+        '<div class="f"><label>Accessoire</label><select data-p="accessoire"><option value="">Aucun</option>' + acc.map(function (x) { return '<option value="' + x.id + '"' + (x.id === op.accessoire ? ' selected' : '') + '>' + esc(x.nom) + ' (+' + eur(x.supplement) + ')</option>'; }).join('') + '</select></div>' +
+        '<div class="f"><label>Uw · W/m²K</label><input type="text" data-p="uw" maxlength="10" value="' + esc(op.uw) + '"></div>' +
+        '<div class="f"><label>Sw</label><input type="text" data-p="sw" maxlength="10" value="' + esc(op.sw) + '"></div>' +
+        '<div class="f"><label>TVA indicative</label><select data-p="tva">' + ['5,5 %', '10 %', '20 %'].map(function (t) { return '<option' + (t === tva ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>' +
+        '<div class="f"><label>Options HT / unité</label><input type="number" data-p="options_ht" inputmode="decimal" min="0" step="1" value="' + esc(o.options_ht) + '"></div></div>' +
+        '<p class="mini" style="margin-top:-6px">Catalogue Airtable : ' + (o.option_ids.length ? o.option_ids.map(function (id) { var x = CAT.options.filter(function (y) { return y.id === id; })[0]; return x ? esc(x.nom) + ' (+' + eur(x.supplement) + ')' : ''; }).join(', ') : 'aucune option chiffrée') + (o.options_manuel_ht > 0 ? ' · saisi à la main : +' + eur(o.options_manuel_ht) : '') + '</p>' +
+        (o.options_manque && o.options_manque.length ? '<div class="warnbox">Hors catalogue, prix à saisir après confirmation fournisseur : ' + esc(o.options_manque.join(', ')) + '</div>' : '') + '</div>';
+    }).join('') || '<div class="card"><p class="d">Aucun ouvrage chiffrable : revenez à l\'étape Ouvrages.</p></div>';
+  }
+  $('#options').addEventListener('change', function (e) {
+    var el = e.target, k = el.dataset.p; if (!k) return;
+    var o = S.ouvrages[+el.closest('[data-i]').dataset.i];
+    if (k === 'options_ht') { o.options_ht = num(el.value) || 0; o.options_auto = false; }
+    else if (k === 'tva') { o.tva = el.value; o.tva_auto = false; }
+    else { o.options[k] = el.value; if (k !== 'uw' && k !== 'sw' && k !== 'quincaillerie') o.options_auto = true; }
+    majTout(); refocus('#options', el.closest('[data-i]').dataset.i, 'data-p', k, function () { appliquerOptions(); renderOptions(); });
+  });
+  // Re-dessine la liste puis remet le curseur sur le champ modifié
+  function refocus(box, i, attr, k, render) {
+    render(); renderSum();
+    var el = $(box + ' [data-i="' + i + '"] [' + attr + '="' + k + '"]');
+    if (el && el.type !== 'checkbox') { try { el.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  /* ======================= RÉSUMÉ (prix en direct) ======================= */
+  var estim = null;
+  function calculLocal() { appliquerOptions(); estim = AM_CALC.calculer(CAT, relPourCalcul()); return estim; }
+  function renderSum() {
+    var f = (step >= 3 && fiche) ? fiche : estim; if (!f) return;
+    var tvaOf = step === 5 ? ' · ' + f.taux_tva : '';
+    var lignes = f.lignes.filter(function (l) { return l.trouve; }).map(function (l) { return ['' + l.quantite + ' × ' + (S.ouvrages[l.n - 1] ? S.ouvrages[l.n - 1].produit : l.libelle) + (l.indicatif ? ' · indicatif' : ''), l.total_ht]; });
+    var rows = lignes.concat([
+      ['Pose · ' + h1(f.heures.pose) + ' h', Math.round(f.heures.pose * f.heures.taux_horaire * 100) / 100],
+      ['Dépose · ' + h1(f.heures.depose) + ' h', Math.round(f.heures.depose * f.heures.taux_horaire * 100) / 100],
+      ['Trajet · ' + (f.trajet.aller_min === null ? '—' : f.trajet.aller_min + ' min') + ' aller', f.deplacement_ht],
+      ['Restauration', f.restauration_ht]
+    ]);
+    if (f.equipement_ht) rows.push(['Matériel et grue', f.equipement_ht]);
+    if (f.annexes_ht) rows.push(['Frais annexes', f.annexes_ht]);
+    rows.push(['Surcharge énergie · 3.5 %', f.energie_ht]);
+    if (f.remise_ht) rows.push(['Remise ' + String(f.remise_pct).replace('.', ',') + ' %', -f.remise_ht]);
+    var html = '<div class="tt"><span>Total TTC estimatif</span><b>' + eur(f.total_ttc) + '</b></div><dl>' +
+      rows.map(function (r) { return '<dt>' + esc(r[0]) + tvaOf + '</dt><dd>' + eur(r[1]) + '</dd>'; }).join('') +
+      '<dt class="tot">Total HT</dt><dd class="tot">' + eur(f.total_ht) + '</dd><dt>TVA ' + esc(f.taux_tva) + '</dt><dd>' + eur(f.tva) + '</dd></dl>' +
+      '<div class="foot">' + String(f.jours).replace('.', ',') + ' j · ' + f.allers_retours + ' aller-retour(s) · ' + f.vehicules + ' véhicule(s)' + (step >= 3 && fiche ? (ficheLocale ? ' · calcul local' : ' · calculé par l\'agent (n8n)') : ' · estimation, catalogue ' + (catEnLigne ? 'Airtable' : 'hors ligne')) + '</div>';
+    $$('[data-sum]').forEach(function (el) { el.innerHTML = html; });
+  }
+
+  /* ======================= MISE À JOUR GLOBALE ======================= */
+  function majTout() {
+    S.ouvrages.forEach(choisirGamme);
+    calculLocal();
+    if (!S.logistique.heures_manuel) { S.logistique.heures_pose = estim.heures.proposees.pose; S.logistique.heures_depose = estim.heures.proposees.depose; }
+    var p = estim.heures.proposees;
+    $('#h-prop').textContent = 'Catalogue : ' + h1(p.pose) + ' h de pose et ' + h1(p.depose) + ' h de dépose' + (p.maj_acces ? ' (accès +' + Math.round(p.maj_acces * 100) + ' %)' : '') + (p.maj_centre ? ' (centre-ville +' + Math.round(p.maj_centre * 100) + ' %)' : '') + (S.logistique.heures_manuel ? ' · vos heures sont utilisées' : '');
+    syncChamps();
+    if (step === 1 && !$('#ouvrages').contains(document.activeElement)) renderOuvrages();
+    if (step === 4 && !$('#options').contains(document.activeElement)) renderOptions();
+    var rel = (S.notes || '').trim();
+    $('#releve-1').textContent = $('#releve-2').textContent = rel || 'Aucune note.';
+    $('#trajet-badge').textContent = S.trajet.aller_min === null ? 'trajet non calculé' : (S.trajet.manuel ? 'saisi' : 'calculé · OpenRouteService');
+    if (sigFiche() !== ficheSig) {
+      if (step < 3) S.valide = false;
+      if (step >= 3) fiche = null;
+      if (step === 3 && !ficheReq) { clearTimeout(refT); refT = setTimeout(chargerFiche, 400); }
+    }
+    renderSum();
+    saveDraft(true);
+  }
+  var refT = null;
+  function sigFiche() { return JSON.stringify(relPourCalcul()); }
+
+  /* ======================= ÉTAPES ======================= */
+  function valider(n) {
+    var e = [];
+    if (n >= 0) {
+      if ((S.client.nom || '').trim().length < 2) e.push(['#c-nom', 'Prénom et nom du client']);
+      if ((S.chantier.adresse || '').trim().length < 5) e.push(['#c-adr', 'Adresse du chantier']);
+      if (!(S.client.telephone || '').trim() && !/@/.test(S.client.email || '')) e.push(['#c-tel', 'Téléphone ou e-mail du client']);
+      if (S.client.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.client.email)) e.push(['#c-mail', 'E-mail invalide']);
+    }
+    if (n >= 1) S.ouvrages.forEach(function (o, i) {
+      if (!o.gamme_id) e.push([null, 'Ouvrage ' + (i + 1) + ' : produit sans gamme au catalogue']);
+      if (!(num(o.largeur_mm) >= 200 && num(o.largeur_mm) <= 6000 && num(o.hauteur_mm) >= 200 && num(o.hauteur_mm) <= 6000)) e.push([null, 'Ouvrage ' + (i + 1) + ' : largeur et hauteur entre 200 et 6 000 mm']);
+      if (!(num(o.quantite) >= 1)) e.push([null, 'Ouvrage ' + (i + 1) + ' : quantité']);
+    });
+    return e;
+  }
+  function montrerErreurs(e) {
+    $$('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    e.forEach(function (x) { if (x[0]) $(x[0]).setAttribute('aria-invalid', 'true'); });
+    toast('À compléter : ' + e.map(function (x) { return x[1]; }).join(' · '), true);
+    if (e[0][0]) { var el = $(e[0][0]); var s = +el.closest('[data-step]').dataset.step; if (s !== step) go(s, true); setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); }, 60); }
+  }
+  function go(n, force) {
+    if (!force && n > step) { var e = valider(Math.min(n - 1, 2)); if (e.length) { montrerErreurs(e); return; } }
+    if (!force && n >= 4 && !S.valide) {
+      if (step === 3 && fiche) S.valide = true;
+      else { toast('Validez d\'abord la fiche de contrôle.', true); n = 3; }
+    }
+    step = n;
+    $$('.step').forEach(function (s) { s.hidden = +s.dataset.step !== n; });
+    $$('.steps button').forEach(function (b) { var i = +b.dataset.go; b.classList.toggle('on', i === n); b.classList.toggle('passed', i < n); });
+    if (n === 1) renderOuvrages();
+    if (n === 2 && S.trajet.aller_min === null) chercherTrajet();
+    if (n === 4) { appliquerOptions(); renderOptions(); }
+    majTout();
+    if (n === 3) chargerFiche();
+    if (n === 5) { chargerFiche().then(renderDevis); }
+    window.scrollTo(0, 0);
+  }
+  $$('.steps button').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
+  $$('[data-next]').forEach(function (b) { b.addEventListener('click', function () {
+    var n = +b.dataset.next;
+    if (n === 4) { if (!fiche) { toast('La fiche est en cours de calcul…'); return; } S.valide = true; }
+    go(n);
+  }); });
+  $$('[data-prev]').forEach(function (b) { b.addEventListener('click', function () { go(Math.max(0, step - 1), true); }); });
+  $$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { S.valide = false; go(+b.dataset.goto, true); }); });
+
+  /* ======================= FICHE (n8n) ======================= */
+  var ficheReq = null;
+  function chargerFiche() {
+    var sig = sigFiche();
+    if (fiche && sig === ficheSig) { renderFiche(); return Promise.resolve(fiche); }
+    if (ficheReq && ficheReq.sig === sig) return ficheReq.p;
+    S.version = (S.version || 0) + 1;
+    sig = sigFiche();
+    $('#fiche').innerHTML = '<h2>Fiche de contrôle <span class="vers">Version ' + S.version + '</span></h2><p class="d"><span class="spin"></span> L\'agent calcule la fiche (catalogue Airtable, règles RGE, trajet)…</p>';
+    $('#valider-fiche').disabled = true;
+    var p = (CFG.N8N ? postData('am-fiche', relPourCalcul()) : Promise.reject(new Error('Adresse n8n absente')))
+      .then(function (r) { if (!r || !r.lignes) throw new Error('Fiche illisible'); ficheLocale = false; return r; })
+      .catch(function (err) {
+        ficheLocale = true; toast('Agent n8n injoignable : fiche calculée sur cet appareil. ' + err.message, true);
+        var f = AM_CALC.calculer(CAT, relPourCalcul()); f.version = S.version; f.client = S.client.nom; f.adresse = S.chantier.adresse; S.alertes_ia.forEach(function (a) { f.alertes.push(a); }); return f;
+      })
+      .then(function (f) { fiche = f; ficheSig = sigFiche(); ficheReq = null; $('#valider-fiche').disabled = false; renderFiche(); renderSum(); return f; });
+    ficheReq = { sig: sig, p: p };
+    return p;
+  }
+  function renderFiche() {
+    var f = fiche; if (!f) return;
+    $('#fiche').innerHTML = '<h2>Fiche de contrôle <span class="vers">Version ' + esc(f.version || S.version) + (ficheLocale ? ' · calcul local' : '') + '</span></h2>' +
+      '<p class="d">' + esc(S.client.nom) + ' · ' + esc(S.chantier.adresse) + '</p>' +
+      (f.alertes.length ? '<div class="alerts"><b>À vérifier</b><ul>' + f.alertes.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>' : '<div class="done" style="margin:8px 0"><b>Aucun point à vérifier.</b></div>') +
+      f.lignes.map(function (l) {
+        return '<div class="recap-o"><b>' + l.quantite + ' × ' + esc(S.ouvrages[l.n - 1] ? S.ouvrages[l.n - 1].produit : l.libelle) + ' · ' + esc(l.largeur_mm) + ' × ' + esc(l.hauteur_mm) + ' mm</b>' +
+          (l.trouve ? '<span>' + esc(l.fournisseur) + ' · ' + eur(l.pu_ht) + ' HT/unité' + (l.indicatif ? ' (indicatif)' : '') + ' · ' + esc(l.accord) + ' · TVA ' + esc(l.tva) + ' · ' + esc(l.ref) + '</span>' : '<span>Aucune gamme</span>') + '</div>';
+      }).join('') +
+      '<div class="recap-o"><span>' + f.poseurs + ' poseur(s) · ' + h1(f.heures.pose) + ' h de pose et ' + h1(f.heures.depose) + ' h de dépose · ' + (f.trajet.aller_min === null ? 'trajet non calculé' : f.trajet.aller_min + ' min aller') + ' · ' + esc(f.trajet.regle) + '</span></div>' +
+      (f.sources && f.sources.length ? '<details class="mini"><summary>Sources consultées</summary><ul>' + f.sources.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></details>' : '');
+  }
+  $('#rejeter').addEventListener('click', function () {
+    S.valide = false; fiche = null; ficheSig = '';
+    toast('Fiche rejetée : rien n\'a été enregistré. Corrigez le relevé ou recommencez.');
+    go(0, true);
+  });
+
+  /* ======================= DEVIS ======================= */
+  function renderDevis() {
+    var f = fiche; if (!f) return;
+    var tl = function (a, b, c) { return '<div class="lg' + (c ? ' b' : '') + '"><span>' + a + '</span><span>' + b + '</span></div>'; };
+    var lignes = f.lignes.filter(function (l) { return l.trouve; });
+    $('#devis').innerHTML = '<h2>Aperçu du devis <span class="badge or">' + (f.indicatif ? 'Prix indicatif' : 'Simulation') + '</span></h2>' +
+      '<p><b>' + esc(S.client.nom) + '</b><br>' + esc(S.chantier.adresse) + '</p>' +
+      lignes.map(function (l) {
+        var o = S.ouvrages[l.n - 1] || {}, op = o.options || {};
+        return '<div class="recap-o"><b>' + l.quantite + ' × ' + esc(o.produit || l.libelle) + '</b><span>' + esc(l.fournisseur) + (op.coloris ? ' · ' + esc(op.coloris) : '') + '<br>' + esc(op.vitrage || 'Double') + ' vitrage · ' + esc(op.ouverture || 'Battante') + ' · ' + (op.motorisation && op.motorisation !== 'Aucune' ? 'motorisation ' + esc(op.motorisation.toLowerCase()) : 'sans moteur') + '<br>Uw ' + esc(op.uw || 'à vérifier') + ' · Sw ' + esc(op.sw || 'à vérifier') + '<br>' + l.largeur_mm + ' × ' + l.hauteur_mm + ' mm · ' + eur(l.pu_ht) + ' HT / unité' + (l.indicatif ? '<br><i>Prix indicatif, sous réserve de confirmation fournisseur</i>' : '') + '</span></div>';
+      }).join('') +
+      '<h3>Montants</h3>' +
+      lignes.map(function (l) { return tl(l.quantite + ' × ' + esc((S.ouvrages[l.n - 1] || {}).produit || l.libelle) + (l.indicatif ? ' · indicatif' : '') + ' · ' + esc(f.taux_tva), eur(l.total_ht)); }).join('') +
+      tl('Main-d\'œuvre · ' + h1(f.heures.total) + ' h', eur(f.main_oeuvre_ht)) + tl('Déplacement · ' + esc(f.trajet.regle), eur(f.deplacement_ht)) + tl('Restauration', eur(f.restauration_ht)) +
+      (f.equipement_ht ? tl('Matériel et grue', eur(f.equipement_ht)) : '') + (f.annexes_ht ? tl('Frais annexes', eur(f.annexes_ht)) : '') + tl('Surcharge énergie · 3,5 %', eur(f.energie_ht)) +
+      (f.remise_ht ? tl('Remise ' + String(f.remise_pct).replace('.', ',') + ' %', '− ' + eur(f.remise_ht)) : '') +
+      tl('Total HT', eur(f.total_ht), 1) + tl('TVA ' + esc(f.taux_tva) + ' sur ' + eur(f.total_ht), eur(f.tva)) + tl('Total TTC estimatif', eur(f.total_ttc), 1) + tl('Acompte 30 %', eur(f.acompte_ttc)) +
+      '<h3>Récapitulatif et conditions</h3><p>Compris : fournitures et prestations détaillées ci-dessus, dépose et évacuation, pose selon DTU 36.5. Non compris : maçonnerie et raccordements. Cotes à confirmer par métré définitif avant fabrication.</p>' +
+      '<p>Validité ' + (CAT.entreprise.validite || 30) + ' jours · Taux horaire ' + eur(f.heures.taux_horaire) + ' HT. TVA réduite sous réserve des critères techniques et de l\'attestation du client.</p>' +
+      '<h3>Acceptation</h3><p>Conservation des éléments remplacés ☐ Oui ☐ Non · Bon pour accord, date et signature · Attestation de TVA réduite · Formulaire de rétractation : sur le PDF généré.</p>' +
+      '<p class="spec">Le PDF de 3 pages et le brouillon d\'e-mail sont produits par l\'agent à partir d\'Airtable.</p>';
+    $('#envoyer').textContent = f.indicatif ? 'Valider le prix indicatif et préparer l\'envoi' : 'Créer le devis et préparer l\'envoi';
+    $('#devis-note').textContent = f.indicatif ? 'Le devis reste en attente fournisseur : le prix indicatif validé est enregistré dans Airtable.' : '';
+    if (S.devis) afficherDevisCree(S.devis);
+  }
+  function afficherDevisCree(r) {
+    var ecart = Math.abs((Number(r.total_ttc) || 0) - (Number(r.fiche_total_ttc) || 0)) > 0.05;
+    $('#devis-res').innerHTML = '<div class="done"><b>✓ Devis ' + esc(r.numero) + ' créé dans Airtable</b><br>Total TTC relu dans Airtable : <b>' + eur(r.total_ttc) + '</b> (TVA ' + esc(r.taux_tva || '') + ')' +
+      (ecart ? '<div class="warnbox">Écart avec la fiche (' + eur(r.fiche_total_ttc) + ') : vérifiez les lignes dans Airtable avant l\'envoi.</div>' : '') +
+      '<div class="actions" style="margin-top:10px"><a class="btn pri" href="' + esc(r.lien_generer) + '" target="_blank" rel="noopener">Générer le PDF et le brouillon d\'e-mail</a><a class="btn" href="' + esc(r.lien_airtable) + '" target="_blank" rel="noopener">Ouvrir dans Airtable</a><button type="button" class="btn ghost" id="nouveau">Nouveau devis</button></div></div>';
+    $('#envoyer').hidden = true;
+    $('#nouveau').addEventListener('click', reinit);
+  }
+  $('#envoyer').addEventListener('click', function () {
+    var b = this; if (b.disabled) return;
+    if (!CFG.N8N) { toast('Adresse n8n absente : ajoutez ?n8n=https://votre-espace.app.n8n.cloud à l\'adresse de la page.', true); return; }
+    if (ficheLocale) { toast('L\'agent n8n était injoignable : revenez à la fiche pour la recalculer avant de créer le devis.', true); return; }
+    b.disabled = true; var lib = b.textContent; b.innerHTML = '<span class="spin"></span> Création dans Airtable…';
+    if (!S.dossier_id) S.dossier_id = dossierId();
+    postData('am-valider', relPourCalcul()).then(function (r) {
+      if (!r.ok) throw new Error(r.erreur || 'Création refusée');
+      S.devis = r; saveDraft(true); afficherDevisCree(r); toast('Devis ' + r.numero + ' créé dans Airtable.');
+    }).catch(function (e) { toast('Le devis n\'a pas pu être créé : ' + e.message, true); })
+      .then(function () { b.disabled = false; if (!S.devis) b.textContent = lib; });
+  });
+  function dossierId() { var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); }; return 'DEV-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()); }
+
+  /* ======================= ADRESSE (BAN) + TRAJET ======================= */
+  var adrIn = $('#c-adr'), adrList = $('#adr-list'), adrItems = [], adrIdx = -1, adrT = null, adrSeq = 0;
+  function adrClose() { adrList.hidden = true; adrList.innerHTML = ''; adrIdx = -1; adrIn.setAttribute('aria-expanded', 'false'); }
+  function adrPick(f) {
+    S.chantier.adresse = f.properties.label; S.chantier.lat = f.geometry.coordinates[1]; S.chantier.lon = f.geometry.coordinates[0];
+    adrIn.value = f.properties.label; $('#adr-ok').textContent = '✓ Adresse reconnue (Base Adresse Nationale)'; $('#adr-ok').hidden = false; adrClose();
+    if (!S.trajet.manuel) { S.trajet.aller_min = null; S.trajet.aller_km = null; chercherTrajet(); }
+    majTout();
+  }
+  function adrFetch(q) { return fetch('https://data.geopf.fr/geocodage/search?index=address&autocomplete=1&limit=5&q=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (d) { return (d.features || []).filter(function (f) { return /housenumber|street|locality/.test(f.properties.type); }); }); }
   adrIn.addEventListener('input', function () {
-    adrSel = null; adrOkP.hidden = true;
-    clearTimeout(adrTimer);
-    var q = adrIn.value.trim();
-    if (q.length < 5 || !/[A-Za-zÀ-ÿ]{3}/.test(q)) { adrClose(); return; }
-    adrTimer = setTimeout(function () { adrSearch(q); }, 250);
+    S.chantier.lat = S.chantier.lon = null; $('#adr-ok').hidden = true; clearTimeout(adrT);
+    var q = adrIn.value.trim(); if (q.length < 5) { adrClose(); return; }
+    adrT = setTimeout(function () { var s = ++adrSeq; adrFetch(q).then(function (it) { if (s !== adrSeq) return; adrItems = it; adrIdx = -1;
+      adrList.innerHTML = it.map(function (f, i) { return '<li role="option" data-i="' + i + '">' + esc(f.properties.name) + '<small>' + esc((f.properties.postcode || '') + ' ' + (f.properties.city || '')) + '</small></li>'; }).join('');
+      adrList.hidden = !it.length; adrIn.setAttribute('aria-expanded', it.length ? 'true' : 'false'); }).catch(adrClose); }, 250);
   });
   adrIn.addEventListener('keydown', function (e) {
     if (adrList.hidden) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      adrIdx = (adrIdx + (e.key === 'ArrowDown' ? 1 : -1) + adrItems.length) % adrItems.length; adrRender();
-    } else if (e.key === 'Enter' && adrIdx >= 0) { e.preventDefault(); adrPick(adrItems[adrIdx]); }
-    else if (e.key === 'Escape') adrClose();
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); adrIdx = (adrIdx + (e.key === 'ArrowDown' ? 1 : -1) + adrItems.length) % adrItems.length; $$('li', adrList).forEach(function (l, i) { l.classList.toggle('on', i === adrIdx); }); }
+    else if (e.key === 'Enter' && adrIdx >= 0) { e.preventDefault(); adrPick(adrItems[adrIdx]); } else if (e.key === 'Escape') adrClose();
   });
-  adrList.addEventListener('mousedown', function (e) {
-    var li = e.target.closest('li'); if (!li) return;
-    e.preventDefault(); adrPick(adrItems[+li.getAttribute('data-i')]);
-  });
+  adrList.addEventListener('mousedown', function (e) { var li = e.target.closest('li'); if (li) { e.preventDefault(); adrPick(adrItems[+li.dataset.i]); } });
   adrIn.addEventListener('blur', function () { setTimeout(adrClose, 150); });
-  // Adresse saisie autrement (exemple, brouillon, agenda) : on tente de la reconnaître
-  function adrResolve() {
-    var q = adrIn.value.trim();
-    if (q.length < 5 || adrSel) return;
-    adrFetch(q).then(function (items) { if (items[0] && !adrSel) adrPick(items[0]); }).catch(function () { adrApiUp = false; });
+  function adrResolve() { var q = (S.chantier.adresse || '').trim(); if (q.length < 5 || S.chantier.lat) return; adrFetch(q).then(function (it) { if (it[0]) adrPick(it[0]); }).catch(function () {}); }
+  var trajetReq = null;
+  function chercherTrajet() {
+    if (!CFG.N8N || S.trajet.manuel || trajetReq) return;
+    var q = S.chantier.lat ? 'lat=' + S.chantier.lat + '&lon=' + S.chantier.lon : 'adresse=' + encodeURIComponent(S.chantier.adresse || '');
+    if (!S.chantier.lat && (S.chantier.adresse || '').length < 5) return;
+    $('#trajet-badge').textContent = 'calcul…';
+    trajetReq = getJson('am-trajet?' + q).then(function (r) {
+      if (r.ok && !S.trajet.manuel) { S.trajet.aller_min = r.aller_min; S.trajet.aller_km = r.aller_km; S.trajet.source = r.source; }
+      else if (!r.ok) toast(r.erreur || 'Trajet non calculé : saisissez-le à l\'étape Logistique.', true);
+    }).catch(function () {}).then(function () { trajetReq = null; majTout(); });
   }
 
-  /* ---------- Ouvrages ---------- */
-  var list = $('#ouvrages');
-  function addRow(d) {
-    d = d || {};
-    var row = document.createElement('div');
-    row.className = 'ouv';
-    row.setAttribute('data-field', '');
-    row.innerHTML =
-      '<div class="ouv-h"><b class="ouv-n">Ouvrage</b>' +
-      '<button type="button" class="x" aria-label="Supprimer cet ouvrage">✕</button></div>' +
-      '<div class="f"><label>Produit</label><select name="o_type"><option value="">Choisir…</option>' +
-      OUVRAGES.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="f"><label>Précision <i>(facultatif)</i></label>' +
-      '<input type="text" name="o_prec" maxlength="120" placeholder="Ex : oscillo-battant 2 vantaux, cuisine"></div>' +
-      '<div class="g3">' +
-      '<div class="f"><label>Largeur · mm</label><input type="number" name="o_l" inputmode="numeric" min="200" max="6000" step="1" placeholder="1200"></div>' +
-      '<div class="f"><label>Hauteur · mm</label><input type="number" name="o_h" inputmode="numeric" min="200" max="6000" step="1" placeholder="1400"></div>' +
-      '<div class="f"><label>Qté</label><input type="number" name="o_q" inputmode="numeric" min="1" max="50" step="1" value="1"></div>' +
-      '</div>' +
-      '<div class="g2">' +
-      '<div class="f"><label>Fournisseur</label><select name="o_four">' +
-      FOURN_OUV.map(function (o, i) { return '<option value="' + (i ? esc(o) : '') + '">' + esc(o) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="f"><label>Finition / coloris <i>(si différent)</i></label><input type="text" name="o_fin" maxlength="80" placeholder="Ex : chêne doré int."></div>' +
-      '</div>' +
-      '<label class="chk"><input type="checkbox" name="o_sm"> Demander du sur-mesure au fournisseur</label>' +
-      '<p class="warn" hidden></p><p class="err"></p>';
-    $$('.f', row).forEach(function (f) {
-      var id = 'o' + Math.random().toString(36).slice(2, 9);
-      var c = f.querySelector('input,select');
-      c.id = id;
-      f.querySelector('label').setAttribute('for', id);
-    });
-    row.querySelector('.x').addEventListener('click', function () {
-      row.remove();
-      if (!$$('.ouv', list).length) addRow();
-      renumber();
-      updateSummary();
-    });
-    $$('input[name="o_l"],input[name="o_h"]', row).forEach(function (i) {
-      i.addEventListener('blur', function () { checkMm(row); });
-    });
-    if (d.type) row.querySelector('[name="o_type"]').value = d.type;
-    if (d.prec) row.querySelector('[name="o_prec"]').value = d.prec;
-    if (d.l) row.querySelector('[name="o_l"]').value = d.l;
-    if (d.h) row.querySelector('[name="o_h"]').value = d.h;
-    if (d.q) row.querySelector('[name="o_q"]').value = d.q;
-    if (d.four) row.querySelector('[name="o_four"]').value = d.four;
-    if (d.fin) row.querySelector('[name="o_fin"]').value = d.fin;
-    if (d.sm) row.querySelector('[name="o_sm"]').checked = true;
-    list.appendChild(row);
-    renumber();
-    updateSummary();
-    return row;
-  }
-  function checkMm(row) {
-    var w = row.querySelector('.warn');
-    var msgs = [];
-    ['o_l', 'o_h'].forEach(function (n) {
-      var v = parseFloat(row.querySelector('[name="' + n + '"]').value);
-      var lab = n === 'o_l' ? 'Largeur' : 'Hauteur';
-      if (v > 0 && v < 200) msgs.push(lab + ' de ' + v + ' mm : trop petite (minimum 200 mm). Saisie en cm ? Les cotes sont attendues en millimètres.');
-      else if (v > 6000) msgs.push(lab + ' de plus de 6 000 mm : hors limites, cote à vérifier.');
-    });
-    w.textContent = msgs.length ? '⚠️ ' + msgs.join(' ') : '';
-    w.hidden = !msgs.length;
-  }
-  function renumber() {
-    var rows = $$('.ouv', list);
-    rows.forEach(function (r, i) {
-      r.querySelector('.ouv-n').textContent = 'Ouvrage ' + (i + 1);
-      r.querySelector('.ouv-h .x').hidden = rows.length === 1;
-    });
-  }
-  function rowEmpty(r) {
-    return !r.querySelector('[name="o_type"]').value && !r.querySelector('[name="o_l"]').value && !r.querySelector('[name="o_h"]').value;
-  }
-  function getOuvrages() {
-    return $$('.ouv', list).map(function (r) {
-      return {
-        type: r.querySelector('[name="o_type"]').value,
-        precision: r.querySelector('[name="o_prec"]').value.trim(),
-        largeur_mm: parseInt(r.querySelector('[name="o_l"]').value, 10) || 0,
-        hauteur_mm: parseInt(r.querySelector('[name="o_h"]').value, 10) || 0,
-        quantite: parseInt(r.querySelector('[name="o_q"]').value, 10) || 0,
-        fournisseur: r.querySelector('[name="o_four"]').value,
-        finition: r.querySelector('[name="o_fin"]').value.trim(),
-        sur_mesure: r.querySelector('[name="o_sm"]').checked
-      };
-    });
-  }
-  $('#add-ouv').addEventListener('click', function () {
-    var r = addRow();
-    r.querySelector('select').focus();
-  });
-
-  /* ---------- Repérer les cotes dans le texte ---------- */
-  // Déterministe (pas d'IA) : « 2 fenêtres PVC 1230 × 1180 mm », « porte-fenêtre 120x215 cm »…
-  var TYPES_RE = [
-    [/porte[\s-]*fen[eê]tres?/i, 'Porte-fenêtre'],
-    [/baies?(\s+vitr[ée]es?)?|coulissante?s?/i, 'Baie coulissante'],
-    [/portes?\s+d['’]?\s*entr[ée]e|porte\s+entr[ée]e/i, "Porte d'entrée"],
-    [/volets?/i, 'Volet roulant'],
-    [/placards?|dressings?|agencements?|biblioth[eè]que/i, 'Agencement / placard'],
-    [/fen[eê]tres?|ch[aâ]ssis|oscillo/i, 'Fenêtre']
-  ];
-  var NOMBRES = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10 };
-  function reperCotes(txt) {
-    var out = [];
-    var phrases = String(txt || '').split(/[\n;.](?!\d)|,\s+(?=\d+\s+[a-zA-Zéè])/);
-    phrases.forEach(function (ph) {
-      var dm = ph.match(/(\d{2,4}(?:[.,]\d)?)\s*(mm|cm|m)?\s*[x×*]\s*(\d{2,4}(?:[.,]\d)?)\s*(mm|cm|m)?/i);
-      if (!dm) return;
-      var type = '';
-      for (var i = 0; i < TYPES_RE.length; i++) { if (TYPES_RE[i][0].test(ph)) { type = TYPES_RE[i][1]; break; } }
-      var unit = (dm[4] || dm[2] || '').toLowerCase();
-      var a = parseFloat(dm[1].replace(',', '.')), b = parseFloat(dm[3].replace(',', '.'));
-      var k = unit === 'm' ? 1000 : unit === 'cm' ? 10 : unit === 'mm' ? 1 : (Math.max(a, b) < 400 ? 10 : 1);
-      var before = ph.slice(0, ph.indexOf(dm[0]));
-      var qm = before.match(/(\d{1,2}|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\s+(?:[a-zéèêà'’-]+\s+){0,1}(?:porte|fen|baie|volet|placard|dressing|ch[aâ]ssis)/i);
-      var q = qm ? (NOMBRES[qm[1].toLowerCase()] || parseInt(qm[1], 10) || 1) : 1;
-      var prec = ph.replace(dm[0], ' ');
-      if (qm) prec = prec.replace(qm[1], ' ');
-      for (var j = 0; j < TYPES_RE.length; j++) prec = prec.replace(new RegExp(TYPES_RE[j][0].source, 'gi'), ' ');
-      prec = prec.replace(/\s+/g, ' ').replace(/^[\s,;:–-]+|[\s,;:–-]+$/g, '').replace(/\s+,/g, ',').slice(0, 80);
-      out.push({ type: type, q: q, l: Math.round(a * k), h: Math.round(b * k), prec: prec });
-    });
-    return out;
-  }
-  $('#cotes').addEventListener('click', function () {
-    var found = reperCotes($('#notes').value);
-    if (!found.length) { toast('Aucune cote repérée. Écrivez par exemple « 2 fenêtres 1230 × 1180 mm ».'); return; }
-    $$('.ouv', list).forEach(function (r) { if (rowEmpty(r)) r.remove(); });
-    found.forEach(function (o) { addRow(o); });
-    renumber();
-    toast(found.length + ' ouvrage' + (found.length > 1 ? 's ajoutés' : ' ajouté') + ' à l\'étape 2 : vérifiez-les.');
-    dirty = true;
-  });
-
-  /* ---------- Dictée en direct (reconnaissance vocale du navigateur) ---------- */
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var reco = null, dictOn = false;
-  if (!SR) {
-    $('#dict').disabled = true;
-    $('#dict').title = 'Dictée non prise en charge par ce navigateur (utilisez Chrome ou Safari)';
-  }
-  function dictStop() {
-    dictOn = false;
-    if (reco) { try { reco.stop(); } catch (e) {} }
-    $('#dict').classList.remove('on');
-    $('#dict').textContent = '🎤 Dicter dans les notes';
-    $('#dict-live').textContent = '';
-  }
-  $('#dict').addEventListener('click', function () {
-    if (!SR) return;
-    if (dictOn) { dictStop(); return; }
-    reco = new SR();
-    reco.lang = 'fr-FR';
-    reco.continuous = true;
-    reco.interimResults = true;
-    reco.onresult = function (e) {
-      var interim = '';
-      for (var i = e.resultIndex; i < e.results.length; i++) {
-        var t = e.results[i][0].transcript;
-        if (e.results[i].isFinal) {
-          var ta = $('#notes');
-          ta.value = (ta.value ? ta.value.replace(/\s+$/, '') + ' ' : '') + t.trim();
-          dirty = true; updateSummary();
-        } else interim += t;
-      }
-      $('#dict-live').innerHTML = interim ? '<i>' + esc(interim) + '…</i>' : 'Je vous écoute…';
-    };
-    reco.onerror = function (e) {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Micro refusé : autorisez le micro dans le navigateur.', true);
-      else if (e.error !== 'no-speech' && e.error !== 'aborted') toast('Dictée interrompue (' + e.error + ').', true);
-    };
-    reco.onend = function () { if (dictOn) { try { reco.start(); } catch (e) { dictStop(); } } };
-    try {
-      reco.start();
-      dictOn = true;
-      $('#dict').classList.add('on');
-      $('#dict').textContent = '■ Arrêter la dictée';
-      $('#dict-live').textContent = 'Je vous écoute…';
-    } catch (e) { toast('Dictée indisponible.', true); }
-  });
-
-  /* ---------- Mémo vocal ---------- */
-  var rec = null, chunks = [], audioBlob = null, audioSec = 0, t0 = 0, tick = null, audioUrl = null;
-  var recBtn = $('#rec');
-  var canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
-  if (!canRecord) {
-    recBtn.disabled = true;
-    $('#rec-hint').textContent = window.isSecureContext
-      ? "L'enregistrement n'est pas pris en charge par ce navigateur : utilisez « Importer un audio »."
-      : "L'enregistrement vocal nécessite une page servie en HTTPS.";
-  }
-  function pickMime() {
-    var c = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
-    for (var i = 0; i < c.length; i++) {
-      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c[i])) return c[i];
-    }
-    return '';
-  }
-  function fmtSec(s) { s = Math.floor(s); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
-  function setRecUI(on) {
-    recBtn.classList.toggle('on', on);
-    $('#rec-t').textContent = on ? 'Arrêter' : (audioBlob ? 'Réenregistrer' : 'Enregistrer');
-  }
-  // Conversion en WAV mono 16 kHz : le format WebM d'Android/Chrome n'est pas lu par Gemini
+  /* ======================= MÉMO VOCAL ======================= */
+  var rec = null, chunks = [], audio = null, audioSec = 0, t0 = 0, tick = null, audioUrl = null;
+  var canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  if (!canRec) $('#rec').disabled = true;
+  function fmt(s) { s = Math.floor(s); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
   function toWav(blob) {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC || !window.OfflineAudioContext) return Promise.reject(new Error('Web Audio indisponible'));
@@ -913,662 +923,201 @@ input:focus,select:focus,textarea:focus{border-color:var(--or)}
       var ctx = new AC();
       return new Promise(function (res, rej) { ctx.decodeAudioData(buf, res, rej); }).then(function (ab) {
         try { ctx.close(); } catch (e) {}
-        var dur = Math.min(ab.duration, CONFIG.AUDIO_MAX_SEC);
-        var len = Math.max(1, Math.ceil(dur * CONFIG.AUDIO_RATE));
-        var off = new OfflineAudioContext(1, len, CONFIG.AUDIO_RATE);
-        var src = off.createBufferSource();
-        src.buffer = ab;
-        src.connect(off.destination);
-        src.start(0);
+        var dur = Math.min(ab.duration, CFG.AUDIO_MAX_SEC), len = Math.max(1, Math.ceil(dur * CFG.AUDIO_RATE));
+        var off = new OfflineAudioContext(1, len, CFG.AUDIO_RATE), src = off.createBufferSource();
+        src.buffer = ab; src.connect(off.destination); src.start(0);
         return off.startRendering().then(function (r) {
-          var d = r.getChannelData(0), n = d.length;
-          var out = new DataView(new ArrayBuffer(44 + n * 2));
-          var w = function (o, s) { for (var i = 0; i < s.length; i++) out.setUint8(o + i, s.charCodeAt(i)); };
-          w(0, 'RIFF'); out.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
-          out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
-          out.setUint32(24, CONFIG.AUDIO_RATE, true); out.setUint32(28, CONFIG.AUDIO_RATE * 2, true);
-          out.setUint16(32, 2, true); out.setUint16(34, 16, true); w(36, 'data'); out.setUint32(40, n * 2, true);
-          for (var i = 0; i < n; i++) { var s = Math.max(-1, Math.min(1, d[i])); out.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true); }
-          return { blob: new Blob([out], { type: 'audio/wav' }), sec: dur, cut: ab.duration > CONFIG.AUDIO_MAX_SEC };
+          var d = r.getChannelData(0), n = d.length, o = new DataView(new ArrayBuffer(44 + n * 2));
+          var w = function (p, s) { for (var i = 0; i < s.length; i++) o.setUint8(p + i, s.charCodeAt(i)); };
+          w(0, 'RIFF'); o.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); o.setUint32(16, 16, true); o.setUint16(20, 1, true); o.setUint16(22, 1, true);
+          o.setUint32(24, CFG.AUDIO_RATE, true); o.setUint32(28, CFG.AUDIO_RATE * 2, true); o.setUint16(32, 2, true); o.setUint16(34, 16, true); w(36, 'data'); o.setUint32(40, n * 2, true);
+          for (var i = 0; i < n; i++) { var s = Math.max(-1, Math.min(1, d[i])); o.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true); }
+          return { blob: new Blob([o], { type: 'audio/wav' }), sec: dur };
         });
       });
     });
   }
-  function setAudio(blob, label) {
-    $('#rec-hint').textContent = 'Préparation du mémo…';
-    return toWav(blob).then(function (r) {
-      audioBlob = r.blob; audioSec = r.sec;
-      if (r.cut) toast('Mémo coupé à 5 minutes.');
-    }).catch(function () {
-      // Secours : on envoie le fichier d'origine (la transcription peut alors échouer côté IA)
-      audioBlob = blob; audioSec = 0;
-    }).then(function () {
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
-      audioUrl = URL.createObjectURL(audioBlob);
-      $('#audio').src = audioUrl;
-      $('#audio-wrap').hidden = false;
-      $('#timer').textContent = audioSec ? fmtSec(audioSec) : '';
-      $('#rec-hint').textContent = (label || 'Mémo prêt') + ' : il sera transcrit par l\'IA à l\'envoi.';
-      dirty = true;
-      setRecUI(false);
-      updateSummary();
+  function setAudio(blob) {
+    $('#timer').textContent = 'préparation…';
+    return toWav(blob).then(function (r) { audio = r.blob; audioSec = r.sec; }).catch(function () { audio = blob; audioSec = 0; }).then(function () {
+      if (audioUrl) URL.revokeObjectURL(audioUrl); audioUrl = URL.createObjectURL(audio);
+      $('#audio').src = audioUrl; $('#audio-wrap').hidden = false; $('#timer').textContent = audioSec ? fmt(audioSec) : 'prêt';
+      $('#rec-t').textContent = 'Réenregistrer'; media.sig = '';
     });
   }
-  function startRec() {
-    if (dictOn) dictStop();
+  $('#rec').addEventListener('click', function () {
+    if (rec && rec.state === 'recording') { rec.stop(); return; }
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      var mime = pickMime();
-      rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-      chunks = [];
+      var mimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'], mime = '';
+      for (var i = 0; i < mimes.length; i++) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(mimes[i])) { mime = mimes[i]; break; }
+      rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); chunks = [];
       rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      rec.onstop = function () {
-        stream.getTracks().forEach(function (t) { t.stop(); });
-        clearInterval(tick);
-        var type = (rec && rec.mimeType) || mime || 'audio/webm';
-        rec = null;
-        setAudio(new Blob(chunks, { type: type }), 'Mémo enregistré');
-      };
-      rec.start(1000);
-      t0 = Date.now();
-      $('#timer').textContent = '00:00';
-      tick = setInterval(function () {
-        var s = (Date.now() - t0) / 1000;
-        $('#timer').textContent = fmtSec(s);
-        if (s >= CONFIG.AUDIO_MAX_SEC) { stopRec(); toast('Durée maximale atteinte (5 min).'); }
-      }, 250);
-      setRecUI(true);
-    }).catch(function () {
-      toast('Micro refusé ou indisponible : autorisez le micro dans les réglages du navigateur.', true);
-    });
-  }
-  function stopRec() { if (rec && rec.state !== 'inactive') rec.stop(); }
-  recBtn.addEventListener('click', function () {
-    if (rec && rec.state === 'recording') stopRec();
-    else startRec();
+      rec.onstop = function () { stream.getTracks().forEach(function (t) { t.stop(); }); clearInterval(tick); $('#rec').classList.remove('rec'); var t = rec.mimeType || mime || 'audio/webm'; rec = null; setAudio(new Blob(chunks, { type: t })); };
+      rec.start(1000); t0 = Date.now(); $('#rec').classList.add('rec'); $('#rec-t').textContent = 'Arrêter';
+      tick = setInterval(function () { var s = (Date.now() - t0) / 1000; $('#timer').textContent = fmt(s); if (s >= CFG.AUDIO_MAX_SEC) { rec.stop(); toast('Durée maximale atteinte (5 min).'); } }, 250);
+    }).catch(function () { toast('Micro refusé : autorisez le micro dans les réglages du navigateur.', true); });
   });
   $('#aud-imp').addEventListener('click', function () { $('#in-aud').click(); });
-  $('#in-aud').addEventListener('change', function (e) {
-    var f = e.target.files && e.target.files[0];
-    e.target.value = '';
-    if (!f) return;
-    if (f.size > 40 * 1024 * 1024) { toast('Fichier audio trop lourd (40 Mo maximum).', true); return; }
-    setAudio(f, 'Audio importé');
-  });
-  function clearAudio() {
-    audioBlob = null; audioSec = 0;
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
-    audioUrl = null;
-    $('#audio').removeAttribute('src');
-    $('#audio-wrap').hidden = true;
-    $('#timer').textContent = '00:00';
-    $('#rec-hint').textContent = '5 minutes maximum. Le mémo est transcrit par l\'IA à l\'envoi : la transcription apparaît dans la fiche à valider.';
-    setRecUI(false);
-    updateSummary();
-  }
-  $('#audio-del').addEventListener('click', clearAudio);
+  $('#in-aud').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 40e6) { toast('Audio trop lourd (40 Mo max).', true); return; } setAudio(f); });
+  $('#audio-del').addEventListener('click', function () { audio = null; audioSec = 0; if (audioUrl) URL.revokeObjectURL(audioUrl); $('#audio').removeAttribute('src'); $('#audio-wrap').hidden = true; $('#timer').textContent = '5 min max.'; $('#rec-t').textContent = 'Enregistrer'; media.sig = ''; });
 
-  /* ---------- Photos ---------- */
-  var photos = []; // { blob, url }
+  /* ======================= PHOTOS ======================= */
+  var photos = [];
   function compress(file) {
-    return new Promise(function (resolve) {
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function () {
-        try {
-          var w = img.naturalWidth, h = img.naturalHeight;
-          var r = Math.min(1, CONFIG.PHOTO_MAX_PX / Math.max(w, h));
-          if (r === 1 && file.type === 'image/jpeg' && file.size < 1500000) { URL.revokeObjectURL(url); return resolve(file); }
-          var c = document.createElement('canvas');
-          c.width = Math.round(w * r); c.height = Math.round(h * r);
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          c.toBlob(function (b) { URL.revokeObjectURL(url); resolve(b || file); }, 'image/jpeg', CONFIG.PHOTO_QUALITY);
-        } catch (e) { URL.revokeObjectURL(url); resolve(file); }
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
-      img.src = url;
+    return new Promise(function (res) {
+      var u = URL.createObjectURL(file), img = new Image();
+      img.onload = function () { try { var r = Math.min(1, CFG.PHOTO_MAX_PX / Math.max(img.naturalWidth, img.naturalHeight)); if (r === 1 && file.type === 'image/jpeg' && file.size < 1.5e6) { URL.revokeObjectURL(u); return res(file); } var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(function (b) { URL.revokeObjectURL(u); res(b || file); }, 'image/jpeg', CFG.PHOTO_QUALITY); } catch (e) { URL.revokeObjectURL(u); res(file); } };
+      img.onerror = function () { URL.revokeObjectURL(u); res(file); }; img.src = u;
     });
   }
-  function addFiles(files) {
-    var arr = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type) || !f.type; });
-    var room = CONFIG.MAX_PHOTOS - photos.length;
-    if (arr.length > room) toast(CONFIG.MAX_PHOTOS + ' photos maximum : seules les premières sont gardées.');
-    arr = arr.slice(0, Math.max(0, room));
-    return arr.reduce(function (p, f) {
-      return p.then(function () {
-        return compress(f).then(function (b) { photos.push({ blob: b, url: URL.createObjectURL(b) }); });
-      });
-    }, Promise.resolve()).then(function () { dirty = true; renderPhotos(); });
+  function addPhotos(files) {
+    var a = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type) || !f.type; });
+    var room = CFG.MAX_PHOTOS - photos.length; if (a.length > room) toast('3 photos maximum.');
+    return a.slice(0, Math.max(0, room)).reduce(function (p, f) { return p.then(function () { return compress(f).then(function (b) { photos.push({ blob: b, url: URL.createObjectURL(b) }); }); }); }, Promise.resolve()).then(renderPhotos);
   }
   function renderPhotos() {
-    var g = $('#ph-grid');
-    g.innerHTML = '';
-    for (var i = 0; i < CONFIG.MAX_PHOTOS; i++) {
-      var p = photos[i];
-      var d = document.createElement('div');
-      if (p) {
-        d.className = 'ph';
-        d.innerHTML = '<img alt="Photo ' + (i + 1) + '" src="' + p.url + '"><button type="button" class="x" aria-label="Supprimer la photo ' + (i + 1) + '">✕</button>';
-        (function (idx) {
-          d.querySelector('.x').addEventListener('click', function () {
-            URL.revokeObjectURL(photos[idx].url);
-            photos.splice(idx, 1);
-            renderPhotos();
-          });
-        })(i);
-      } else {
-        d.className = 'ph empty';
-        d.textContent = 'Photo ' + (i + 1);
-      }
-      g.appendChild(d);
-    }
-    var full = photos.length >= CONFIG.MAX_PHOTOS;
-    $('#ph-cam').disabled = full;
-    $('#ph-lib').disabled = full;
-    $('#ph-count').textContent = photos.length + ' / ' + CONFIG.MAX_PHOTOS;
-    updateSummary();
+    var g = $('#ph-grid'); g.hidden = !photos.length;
+    g.innerHTML = photos.map(function (p, i) { return '<div class="ph"><img alt="Photo ' + (i + 1) + '" src="' + p.url + '"><button type="button" class="x" data-ph="' + i + '" aria-label="Supprimer la photo ' + (i + 1) + '">✕</button></div>'; }).join('');
+    $('#ph-count').textContent = photos.length + ' / ' + CFG.MAX_PHOTOS;
+    $('#ph-cam').disabled = $('#ph-lib').disabled = photos.length >= CFG.MAX_PHOTOS; media.sig = '';
   }
+  $('#ph-grid').addEventListener('click', function (e) { var b = e.target.closest('[data-ph]'); if (!b) return; URL.revokeObjectURL(photos[+b.dataset.ph].url); photos.splice(+b.dataset.ph, 1); renderPhotos(); });
   $('#ph-cam').addEventListener('click', function () { $('#in-cam').click(); });
   $('#ph-lib').addEventListener('click', function () { $('#in-lib').click(); });
-  ['#in-cam', '#in-lib'].forEach(function (s) {
-    $(s).addEventListener('change', function (e) {
-      addFiles(e.target.files).then(function () { e.target.value = ''; });
+  ['#in-cam', '#in-lib'].forEach(function (s) { $(s).addEventListener('change', function (e) { addPhotos(e.target.files).then(function () { e.target.value = ''; }); }); });
+
+  /* ======================= REPÉRER LES COTES (+ IA) ======================= */
+  var TYPES = [[/porte[\s-]*fen[eê]tres?/i, 'Porte-fenêtre'], [/baies?|coulissante?s?|galandage/i, 'Baie'], [/portes?\s+d['’]?\s*entr[ée]e/i, "Porte d'entrée"], [/volets?/i, 'Volet roulant'], [/fen[eê]tres?|ch[aâ]ssis|oscillo/i, 'Fenêtre']];
+  var NB = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10 };
+  function produitTexte(t) {
+    var ty = ''; for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0].test(t)) { ty = TYPES[i][1]; break; }
+    if (!ty) return '';
+    if (ty === 'Volet roulant') return 'Volet roulant';
+    var m = /\balu/i.test(t) ? 'aluminium' : /bois[\s-]*alu/i.test(t) ? 'bois-alu' : /\bbois|ch[eê]ne|m[ée]l[eè]ze/i.test(t) ? 'bois' : /pvc/i.test(t) ? 'PVC' : '';
+    var cands = produits().filter(function (p) { return p.indexOf(ty) === 0 && (ty !== 'Fenêtre' || p.indexOf('Porte') !== 0); });
+    return cands.filter(function (p) { return m && p.indexOf(m) > 0; })[0] || cands.filter(function (p) { return /PVC|aluminium/.test(p); })[0] || cands[0] || '';
+  }
+  function reperer(txt) {
+    var out = [];
+    String(txt || '').split(/[\n;]|\.(?!\d)/).forEach(function (ph) {
+      var dm = ph.match(/(\d{2,4}(?:[.,]\d)?)\s*(mm|cm|m)?\s*(?:[x×*]|par)\s*(\d{2,4}(?:[.,]\d)?)\s*(mm|cm|m)?/i); if (!dm) return;
+      var u = (dm[4] || dm[2] || '').toLowerCase(), a = num(dm[1]), b = num(dm[3]);
+      var k = u === 'm' ? 1000 : u === 'cm' ? 10 : u === 'mm' ? 1 : (Math.max(a, b) < 400 ? 10 : 1);
+      var qm = ph.slice(0, ph.indexOf(dm[0])).match(/(\d{1,2}|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\s+(?:[a-zéèêà'’-]+\s+)?(?:porte|fen|baie|volet|ch[aâ]ssis)/i);
+      var fin = (ph.match(/\b(blanc(?:he)?s?|gris anthracite|anthracite|noir|ch[eê]ne dor[ée]|ral\s*\d{4})\b/i) || [])[1] || '';
+      out.push({ produit: produitTexte(ph), quantite: qm ? (NB[qm[1].toLowerCase()] || parseInt(qm[1], 10) || 1) : 1, largeur_mm: Math.round(a * k), hauteur_mm: Math.round(b * k), finition: fin ? fin.charAt(0).toUpperCase() + fin.slice(1).toLowerCase().replace(/s$/, '') : '', source: 'notes' });
     });
-  });
-
-  /* ---------- Résumé ---------- */
-  function updateSummary() {
-    var o = getOuvrages();
-    var pieces = o.reduce(function (s, x) { return s + (x.quantite || 0); }, 0);
-    var parts = [
-      o.length + ' ouvrage' + (o.length > 1 ? 's' : '') + (pieces ? ' (' + pieces + ' pièce' + (pieces > 1 ? 's' : '') + ')' : ''),
-      photos.length + ' photo' + (photos.length > 1 ? 's' : '')
-    ];
-    if (audioBlob) parts.push('mémo vocal' + (audioSec ? ' ' + fmtSec(audioSec) : ''));
-    $('#sum').textContent = parts.join(' · ');
+    return out;
   }
-
-  /* ---------- Horodatage Europe/Paris ---------- */
-  function horodatage() {
-    var d = new Date();
-    var p = {};
-    new Intl.DateTimeFormat('fr-FR', {
-      timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
-    }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
-    if (p.hour === '24') p.hour = '00';
-    var asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
-    var off = Math.round((asUtc - Math.floor(d.getTime() / 1000) * 1000) / 60000);
-    var a = Math.abs(off);
-    var offStr = (off >= 0 ? '+' : '-') + String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0');
-    return {
-      iso: d.toISOString(),
-      paris: p.day + '/' + p.month + '/' + p.year + ' ' + p.hour + ':' + p.minute + ':' + p.second,
-      parisIso: p.year + '-' + p.month + '-' + p.day + 'T' + p.hour + ':' + p.minute + ':' + p.second + offStr,
-      dossier: 'DEV-' + p.year + '-' + p.month + p.day + '-' + p.hour + p.minute + p.second
-    };
+  function analyserMedias() {
+    var sig = (audio ? audio.size : 0) + '|' + photos.map(function (p) { return p.blob.size; }).join(',');
+    if ((!audio && !photos.length) || sig === media.sig) return Promise.resolve(media.res);
+    if (!CFG.N8N) return Promise.resolve(null);
+    var files = [];
+    if (audio) files.push(['audio_memo', audio, 'audio_memo.' + (/wav/.test(audio.type) ? 'wav' : /mpeg|mp3/.test(audio.type) ? 'mp3' : /mp4|aac|m4a/.test(audio.type) ? 'm4a' : /ogg/.test(audio.type) ? 'ogg' : 'webm')]);
+    photos.forEach(function (p, i) { files.push(['photo_' + (i + 1), p.blob, 'photo_' + (i + 1) + '.jpg']); });
+    return postData('am-analyse', { dossier_id: S.dossier_id }, files).then(function (r) { media.sig = sig; media.res = r; return r; });
   }
-
-  /* ---------- Validation par étape ---------- */
-  function num(id) { var v = $(id).value; return v === '' ? null : parseFloat(String(v).replace(',', '.')); }
-  function validate(upTo) {
-    var first = null, firstStep = null;
-    function bad(el, msg, s) { showErr(el, msg); if (!first) { first = el; firstStep = s; } }
-    $$('[data-field]').forEach(function (f) { if (!f.hidden) clearErr(f.firstElementChild || f); });
-
-    if (upTo >= 0) {
-      if ($('#nom').value.trim().length < 2) bad($('#nom'), 'Nom requis (2 caractères minimum)', 0);
-      if ($('#prenom').value.trim().length < 2) bad($('#prenom'), 'Prénom requis (2 caractères minimum)', 0);
-      var adr = $('#adresse').value.trim();
-      if (!adr) bad($('#adresse'), 'Adresse du chantier requise', 0);
-      else if (adrApiUp !== false && !adrSel) bad($('#adresse'), 'Choisissez l\'adresse dans la liste proposée (tapez le numéro, la rue et la ville).', 0);
-      else if (!adrSel && !/\b\d{5}\b/.test(adr)) bad($('#adresse'), 'Ajoutez le code postal (5 chiffres) pour le calcul du trajet.', 0);
-      var tel = $('#telephone');
-      if (!tel.value.trim()) bad(tel, 'Téléphone requis', 0);
-      else if (tel.value.replace(/\D/g, '').length < 10) bad(tel, 'Numéro incomplet (10 chiffres attendus)', 0);
-      var em = $('#email');
-      if (!em.value.trim()) bad(em, 'E-mail requis', 0);
-      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) bad(em, 'Adresse e-mail invalide', 0);
-      $$('[data-step="0"] .chips[data-required]').forEach(function (el) {
-        if (!$$('input:checked', el).length) bad(el, 'Choix requis', 0);
-      });
-    }
-    if (upTo >= 1) {
-      $$('[data-step="1"] .chips[data-required]').forEach(function (el) {
-        if (!$$('input:checked', el).length) bad(el, 'Choix requis', 1);
-      });
-      var c = val('couleur');
-      if (c === 'Bicolore' && !$('#couleur_ext').value.trim()) bad($('#couleur_ext'), 'Précisez la couleur extérieure', 1);
-      if (c === 'Autre code RAL') {
-        var cc = $('#couleur_code').value.trim();
-        if (!cc) bad($('#couleur_code'), 'Précisez le code couleur', 1);
-        else if (/^ral/i.test(cc) && !/\b\d{4}\b/.test(cc)) bad($('#couleur_code'), 'Un code RAL comporte 4 chiffres (ex : RAL 7035)', 1);
-      }
-      var ouv = getOuvrages();
-      $$('.ouv', list).forEach(function (r, i) {
-        var o = ouv[i], m = [];
-        if (!o.type) m.push('produit');
-        if (!(o.largeur_mm >= 200 && o.largeur_mm <= 6000)) m.push('largeur (200 à 6 000 mm)');
-        if (!(o.hauteur_mm >= 200 && o.hauteur_mm <= 6000)) m.push('hauteur (200 à 6 000 mm)');
-        if (!(o.quantite >= 1 && o.quantite <= 50)) m.push('quantité');
-        if (m.length) {
-          var target = !o.type ? r.querySelector('[name="o_type"]') : r.querySelector('[name="o_l"]');
-          bad(target, 'À compléter : ' + m.join(', '), 1);
-          r.querySelector(':scope > .err').classList.add('on');
-        }
-      });
-    }
-    if (upTo >= 2) {
-      ['#h_pose', '#h_depose'].forEach(function (id) {
-        var v = num(id);
-        if (v !== null && (isNaN(v) || v < 0 || v > 200)) bad($(id), 'Entre 0 et 200 heures', 2);
-      });
-      var fa = num('#frais_annexes');
-      if (fa !== null && (isNaN(fa) || fa < 0 || fa > 20000)) bad($('#frais_annexes'), 'Montant invalide', 2);
-    }
-    return first ? { el: first, step: firstStep } : null;
-  }
-
-  /* ---------- Étapes ---------- */
-  var LABELS = ['Vérifier les ouvrages', 'Logistique', 'Contrôler et envoyer', 'Envoyer le relevé'];
-  function goStep(n) {
-    step = n;
-    $$('.step').forEach(function (s) { s.hidden = +s.dataset.step !== n; });
-    $$('.steps button').forEach(function (b) {
-      var i = +b.dataset.go;
-      b.classList.toggle('on', i === n);
-      b.classList.toggle('passed', i < n);
-    });
-    $('#back').hidden = n === 0;
-    $('#nav').classList.toggle('solo', n === 0);
-    $('#send-t').textContent = LABELS[n];
-    if (n === 3) renderRecap();
-    window.scrollTo(0, 0);
-  }
-  function focusErr(r) {
-    goStep(r.step);
-    setTimeout(function () {
-      var target = r.el.closest('[data-field]') || r.el;
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (r.el.focus && r.el.matches('input,select,textarea')) r.el.focus({ preventScroll: true });
-    }, 50);
-  }
-  $$('.steps button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var n = +b.dataset.go;
-      if (n > step) { var r = validate(n - 1); if (r) { focusErr(r); toast('Quelques champs sont à compléter.', true); return; } }
-      goStep(n);
-    });
-  });
-  $('#back').addEventListener('click', function () { goStep(Math.max(0, step - 1)); });
-
-  /* ---------- Récapitulatif ---------- */
-  function heuresTotal() {
-    var p = num('#h_pose'), d = num('#h_depose');
-    if (p === null && d === null) return '';
-    return String(Math.round(((p || 0) + (d || 0)) * 10) / 10);
-  }
-  function couleurTexte() {
-    var c = val('couleur');
-    return c === 'Bicolore'
-      ? 'Bicolore : intérieur blanc / extérieur ' + $('#couleur_ext').value.trim().toUpperCase()
-      : c === 'Autre code RAL' ? 'Autre : ' + $('#couleur_code').value.trim() : labelOf('couleur', c);
-  }
-  function ouvrageTexte(o) {
-    return o.quantite + ' × ' + o.type + (o.precision ? ' (' + o.precision + ')' : '') + ' ' + o.largeur_mm + ' × ' + o.hauteur_mm + ' mm' +
-      (o.fournisseur ? ' · ' + o.fournisseur : '') + (o.finition ? ' · ' + o.finition : '') + (o.sur_mesure ? ' · sur-mesure demandé' : '');
-  }
-  function renderRecap() {
-    var ouv = getOuvrages();
-    var h = heuresTotal();
-    var dl = function (rows) {
-      return '<dl>' + rows.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>';
-    };
-    $('#recap').innerHTML =
-      '<h3>Client et chantier</h3>' + dl([
-        ['Client', ($('#prenom').value.trim() + ' ' + $('#nom').value.trim().toUpperCase()).trim()],
-        ['Contact', [$('#telephone').value.trim(), $('#email').value.trim()].filter(Boolean).join(' · ')],
-        ['Adresse', $('#adresse').value.trim()],
-        ['Bâtiment', val('type_batiment') + ' · ' + val('etage') + ($('#sans_ascenseur').checked ? ' sans ascenseur' : '')],
-        ['Logement > 2 ans', labelOf('logement', val('logement'))],
-        ['Intervention', val('type_intervention')],
-        ['Accès', [$('#acces').value.trim(), $('#centre_ville').checked ? 'hyper-centre / ABF' : '', $('#acces_difficile').checked ? 'accès difficile' : ''].filter(Boolean).join(' · ')]
-      ]) +
-      '<h3>Ouvrages</h3>' + dl([
-        ['Fournisseur', val('fournisseur')],
-        ['Ouvrages', ouv.map(ouvrageTexte).join('\n')],
-        ['Couleur', couleurTexte()],
-        ['Vitrage', val('vitrage')],
-        ['Finition', vals('finition').join(', ')]
-      ]) +
-      '<h3>Logistique</h3>' + dl([
-        ['Poseurs', val('nb_poseurs')],
-        ['Temps estimé', h ? h + ' h (pose ' + (num('#h_pose') || 0) + ' h, dépose ' + (num('#h_depose') || 0) + ' h)' : 'estimé par l\'agent'],
-        ['Matériel', vals('manutention').join(', ') + ($('#materiel').value.trim() ? ' · ' + $('#materiel').value.trim() : '')],
-        ['Frais annexes', num('#frais_annexes') ? num('#frais_annexes') + ' € HT' : '']
-      ]) +
-      '<h3>Notes et pièces jointes</h3>' + dl([
-        ['Notes', $('#notes').value.trim() || '—'],
-        ['Pièces jointes', (photos.length + ' photo' + (photos.length > 1 ? 's' : '')) + (audioBlob ? ' · mémo vocal' + (audioSec ? ' (' + fmtSec(audioSec) + ')' : '') : '')]
-      ]);
-    var ia = $('#recap-ia');
-    if (audioBlob || photos.length) {
-      ia.hidden = false;
-      ia.innerHTML = '🤖 <b>À l\'envoi, l\'IA va ' + [audioBlob ? 'transcrire le mémo' : '', photos.length ? 'lire ' + (photos.length > 1 ? 'les ' + photos.length + ' photos' : 'la photo') : ''].filter(Boolean).join(' et ') +
-        '.</b> Ce qu\'elle en tire est ajouté aux notes et signalé « à vérifier » dans la fiche : vous validez ou corrigez avant tout devis.';
-    } else ia.hidden = true;
-  }
-
-  /* ---------- Construction de l'envoi ---------- */
-  function buildFormData(ts) {
-    var fd = new FormData();
-    var nom = $('#nom').value.trim().toUpperCase();
-    var prenom = $('#prenom').value.trim();
-    var nomComplet = (prenom + ' ' + nom).trim();
-    var ouvrages = getOuvrages();
-    var dims = ouvrages.map(function (o) {
-      return o.quantite + 'x ' + o.type + (o.precision ? ' (' + o.precision + ')' : '') + ' ' + o.largeur_mm + ' × ' + o.hauteur_mm + ' mm' +
-        (o.fournisseur ? ' — fournisseur souhaité : ' + o.fournisseur : '') + (o.finition ? ' — finition : ' + o.finition : '') + (o.sur_mesure ? ' — sur-mesure demandé' : '');
-    }).join('\n');
-    var c = val('couleur');
-    var couleurTxt = couleurTexte();
-    var finition = vals('finition');
-    var manut = vals('manutention');
-    var hPose = num('#h_pose'), hDepose = num('#h_depose');
-    var heures = heuresTotal();
-    var notes = $('#notes').value.trim();
-    var sansAsc = $('#sans_ascenseur').checked;
-    var etage = val('etage');
-    var logement = val('logement');
-    var acces = $('#acces').value.trim();
-    var centre = $('#centre_ville').checked;
-    var accesDiff = $('#acces_difficile').checked;
-    var materiel = $('#materiel').value.trim();
-    var frais = num('#frais_annexes');
-
-    // Synthèse ajoutée aux notes : le workflow la transmet à l'IA telle quelle
-    var synthese = [
-      'Fournisseur souhaité : ' + val('fournisseur'),
-      'Type d\'intervention : ' + val('type_intervention'),
-      'Vitrage : ' + val('vitrage'),
-      'Finition / quincaillerie : ' + finition.join(', '),
-      'Poseurs prévus : ' + val('nb_poseurs'),
-      'Main-d\'œuvre estimée par le commercial : ' + (heures ? heures + ' h (pose ' + (hPose || 0) + ' h, dépose ' + (hDepose || 0) + ' h)' : 'non renseignée'),
-      'Manutention / accès : ' + manut.join(', ') + (materiel ? ' — ' + materiel : ''),
-      centre ? 'Chantier en hyper-centre / zone ABF : oui' : '',
-      accesDiff ? 'Accès difficile (manutention manuelle lourde) : oui' : '',
-      acces ? 'Accès et contraintes : ' + acces : '',
-      frais ? 'Frais annexes HT indiqués par le commercial : ' + frais + ' €' : ''
-    ].filter(Boolean).join('\n');
-
-    var flat = {
-      dossier_id: ts.dossier,
-      source: CONFIG.SOURCE,
-      timestamp_iso: ts.iso,
-      heure_locale_paris: ts.paris,
-      date_heure_paris_iso: ts.parisIso,
-      fuseau: 'Europe/Paris',
-      nom: nom, prenom: prenom, nom_complet: nomComplet,
-      telephone: $('#telephone').value.trim(),
-      email: $('#email').value.trim().toLowerCase(),
-      adresse_chantier: $('#adresse').value.trim(),
-      type_batiment: val('type_batiment'),
-      etage: etage,
-      sans_ascenseur: sansAsc ? 'true' : 'false',
-      logement_plus_2_ans: logement === 'oui' ? 'true' : logement === 'non' ? 'false' : '',
-      fournisseur: val('fournisseur'),
-      type_intervention: val('type_intervention'),
-      ouvrages_json: JSON.stringify(ouvrages),
-      dimensions_relevees: dims,
-      couleur: c,
-      couleur_libelle: couleurTxt,
-      couleur_code: c === 'Autre code RAL' ? $('#couleur_code').value.trim() : (c === 'Bicolore' ? $('#couleur_ext').value.trim().toUpperCase() : c),
-      vitrage: val('vitrage'),
-      finition: finition.join(' | '),
-      nb_poseurs: val('nb_poseurs'),
-      heures_mo: heures,
-      heures_pose: hPose === null ? '' : String(hPose),
-      heures_depose: hDepose === null ? '' : String(hDepose),
-      manutention: manut.join(' | '),
-      materiel: materiel,
-      grue: manut.some(function (m) { return /grue/i.test(m); }) ? 'true' : 'false',
-      centre_ville: centre ? 'true' : 'false',
-      acces_difficile: accesDiff ? 'true' : 'false',
-      acces_contraintes: acces,
-      frais_annexes_ht: frais === null ? '' : String(frais),
-      notes: notes,
-      nb_photos: String(photos.length),
-      memo_vocal_present: audioBlob ? 'true' : 'false',
-      memo_vocal_duree_s: audioSec ? String(Math.round(audioSec)) : '',
-      rdv_event_id: RDV.event_id,
-      rdv_date: RDV.date
-    };
-
-    // Structure lue par le nœud « Préparer le dossier » du workflow
-    var payload = {
-      ID_Dossier: ts.dossier,
-      Timestamp_ISO: ts.iso,
-      Heure_Locale_Paris: ts.paris,
-      Client: { Nom: nom, Prenom: prenom, Nom_Complet: nomComplet, Telephone: flat.telephone, Email: flat.email },
-      Chantier: {
-        Adresse: flat.adresse_chantier, Latitude: adrSel ? adrSel.lat : null, Longitude: adrSel ? adrSel.lon : null, Code_INSEE: adrSel ? adrSel.citycode : '',
-        Type_Batiment: flat.type_batiment, Etage: etage, Sans_Ascenseur: sansAsc,
-        Logement_Plus_2_Ans: logement === 'oui' ? true : logement === 'non' ? false : null,
-        Hyper_Centre: centre, Acces_Difficile: accesDiff, Acces_Contraintes: acces
-      },
-      Menuiserie: {
-        Fournisseur_Prefere: flat.fournisseur,
-        Type_Pose: flat.type_intervention,
-        Ouvrages: ouvrages,
-        Dimensions_Relevees: dims,
-        Code_Couleur_RAL: couleurTxt,
-        Vitrage: flat.vitrage,
-        Finition_Quincaillerie: finition,
-        Notes_Complementaires: (notes ? notes + '\n\n' : '') + synthese
-      },
-      Logistique: {
-        Nb_Poseurs: Number(flat.nb_poseurs), Heures_MO_Estimees: heures === '' ? null : Number(heures),
-        Heures_Pose: hPose, Heures_Depose: hDepose, Manutention: manut, Materiel: materiel, Frais_Annexes_HT: frais
-      },
-      Pieces_Jointes: { Nombre_Photos: photos.length, Note_Vocale_Presente: !!audioBlob, Duree_Memo_s: audioSec ? Math.round(audioSec) : null },
-      RDV: { Event_ID: RDV.event_id, Date: RDV.date, Titre: RDV.titre }
-    };
-
-    Object.keys(flat).forEach(function (k) { fd.append(k, flat[k]); });
-    fd.append('payload_json', JSON.stringify(payload));
-    if (audioBlob) {
-      var t = audioBlob.type || '';
-      var ext = /wav/.test(t) ? 'wav' : /mpeg|mp3/.test(t) ? 'mp3' : /mp4|aac|m4a/.test(t) ? 'm4a' : /ogg/.test(t) ? 'ogg' : /flac/.test(t) ? 'flac' : 'webm';
-      fd.append('audio_memo', audioBlob, 'audio_memo.' + ext);
-    }
-    photos.forEach(function (p, i) {
-      var ext = /png/.test(p.blob.type) ? 'png' : /heic|heif/.test(p.blob.type) ? 'heic' : /webp/.test(p.blob.type) ? 'webp' : 'jpg';
-      fd.append('photo_' + (i + 1), p.blob, 'photo_' + (i + 1) + '.' + ext);
-    });
-    return fd;
-  }
-
-  /* ---------- Envoi ---------- */
-  function setSending(on, label) {
-    sending = on;
-    var b = $('#send');
-    b.disabled = on;
-    b.innerHTML = on ? '<span class="spin" aria-hidden="true"></span><span>' + esc(label) + '</span>' : '<span id="send-t">' + esc(LABELS[step]) + '</span>';
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (sending) return;
-    if (rec && rec.state === 'recording') { toast("Arrêtez d'abord l'enregistrement vocal."); return; }
-    if (dictOn) dictStop();
-    var r = validate(Math.min(step, 2));
-    if (r) { focusErr(r); toast('Quelques champs sont à compléter.', true); return; }
-    if (step < 3) { goStep(step + 1); return; }
-    r = validate(2);
-    if (r) { focusErr(r); toast('Quelques champs sont à compléter.', true); return; }
-    if (!navigator.onLine) { toast('Pas de connexion : rien n\'est perdu, réessayez dès que le réseau revient.', true); return; }
-    if (!CONFIG.WEBHOOK_URL) {
-      var saisie = (window.prompt('Adresse de votre n8n (ex : https://mon-espace.app.n8n.cloud) :') || '').trim();
-      var m = saisie.match(/^(https?:\/\/[^\/\s?#]+)/i);
-      if (!m) { toast('Adresse n8n manquante : ajoutez ?n8n=https://votre-espace.app.n8n.cloud à l\'adresse de la page.', true); return; }
-      try { localStorage.setItem('n8n_base', m[1]); } catch (err) {}
-      CONFIG.WEBHOOK_URL = webhookDepuis(m[1]);
-    }
-
-    var ts = horodatage();
-    var fd = buildFormData(ts);
-    var nFiles = photos.length + (audioBlob ? 1 : 0);
-    setSending(true, nFiles ? 'Envoi et analyse de ' + nFiles + ' fichier' + (nFiles > 1 ? 's' : '') + '…' : 'Envoi du dossier…');
-
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, CONFIG.TIMEOUT_MS);
-
-    fetch(CONFIG.WEBHOOK_URL, { method: 'POST', body: fd, signal: ctrl ? ctrl.signal : undefined })
-      .then(function (res) {
-        return res.text().then(function (txt) {
-          var data = {};
-          try { data = JSON.parse(txt); } catch (err) { data = {}; }
-          if (!res.ok) {
-            var msg = res.status === 404 ? 'Webhook introuvable (404) : le workflow n8n est-il publié ?'
-              : res.status === 413 ? 'Fichiers trop lourds pour le serveur : raccourcissez le mémo ou retirez une photo.'
-              : 'Erreur du serveur (' + res.status + ')';
-            throw new Error(msg);
-          }
-          return data;
+  $('#cotes').addEventListener('click', function () {
+    var b = this; if (b.disabled) return;
+    b.disabled = true; var lib = b.textContent;
+    b.innerHTML = (audio || photos.length) ? '<span class="spin"></span> L\'IA écoute le mémo et lit les photos…' : lib;
+    analyserMedias().catch(function (e) { toast('Analyse IA impossible : ' + e.message, true); return null; }).then(function (r) {
+      var ia = $('#ia-res'), trouves = [];
+      if (r) {
+        S.alertes_ia = [];
+        if (r.transcription && S.notes.indexOf(r.transcription.slice(0, 40)) < 0) S.notes = (S.notes ? S.notes.replace(/\s+$/, '') + '\n\n' : '') + '— Mémo vocal (transcription IA, à vérifier) —\n' + r.transcription;
+        if (r.transcription) S.alertes_ia.push('Mémo vocal transcrit par l\'IA : « ' + r.transcription.slice(0, 200) + (r.transcription.length > 200 ? '…' : '') + ' »');
+        (r.cotes_lues || []).forEach(function (c) {
+          S.alertes_ia.push('Cote lue par l\'IA (' + c.source + ', certitude ' + c.certitude + ') : ' + c.ouvrage + ' ' + (c.largeur_mm || '?') + ' × ' + (c.hauteur_mm || '?') + ' mm');
+          if (c.largeur_mm && c.hauteur_mm && /photo/i.test(c.source)) trouves.push({ produit: produitTexte(c.ouvrage) || produits()[0], quantite: c.quantite || 1, largeur_mm: c.largeur_mm, hauteur_mm: c.hauteur_mm, source: 'IA · ' + c.source });
         });
-      })
-      .then(function (data) {
-        clearTimeout(to);
-        dirty = false;
-        setSending(false);
-        try { localStorage.removeItem(CONFIG.DRAFT_KEY); } catch (err) {}
-        $('#done-id').textContent = 'N° ' + (data.dossier_id || ts.dossier);
-        $('#done-msg').textContent = data.message || 'La fiche Prodevis arrive par e-mail pour validation.';
-        $('#done-time').textContent = 'Envoyé le ' + ts.paris.replace(' ', ' à ');
-        $('#done').hidden = false;
-        $('#again').focus();
-      })
-      .catch(function (err) {
-        clearTimeout(to);
-        setSending(false);
-        var msg = err && err.name === 'AbortError'
-          ? "L'envoi a pris trop de temps. Vos données sont conservées : réessayez."
-          : (err && err.message && !/Failed to fetch|NetworkError|Load failed/i.test(err.message)
-            ? err.message + ' — vos données sont conservées.'
-            : "Envoi impossible (réseau ou accès refusé). Vos données sont conservées : réessayez.");
-        toast(msg, true);
+        (r.incertitudes || []).forEach(function (t) { S.alertes_ia.push('Pièces jointes : ' + t); });
+        ia.hidden = false;
+        ia.innerHTML = '<b>🤖 Proposé par l\'IA — à vérifier</b>' + (r.erreur ? '<p>Analyse incomplète : ' + esc(r.erreur) + '</p>' : '') + '<ul>' +
+          (r.transcription ? '<li>Mémo transcrit et ajouté aux notes.</li>' : '') +
+          (r.cotes_lues || []).map(function (c) { return '<li>' + esc(c.ouvrage) + ' : ' + (c.largeur_mm || '?') + ' × ' + (c.hauteur_mm || '?') + ' mm (' + esc(c.source) + ', certitude ' + esc(c.certitude) + ')</li>'; }).join('') +
+          (r.observations || []).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') +
+          (r.incertitudes || []).map(function (o) { return '<li><i>' + esc(o) + '</i></li>'; }).join('') + '</ul>';
+      }
+      trouves = reperer(S.notes).concat(trouves).filter(function (o) { return o.produit; });
+      var ajout = 0;
+      trouves.forEach(function (o) {
+        var dej = S.ouvrages.some(function (x) { return num(x.largeur_mm) === o.largeur_mm && num(x.hauteur_mm) === o.hauteur_mm && x.produit === o.produit; });
+        if (dej) return;
+        var vide = S.ouvrages.filter(function (x) { return !x.largeur_mm && !x.hauteur_mm; })[0];
+        if (vide) S.ouvrages.splice(S.ouvrages.indexOf(vide), 1);
+        S.ouvrages.push(nouvelOuvrage(o)); ajout++;
       });
+      syncChamps(); majTout();
+      toast(ajout ? ajout + ' ouvrage(s) ajouté(s) à l\'étape Ouvrages : vérifiez-les.' : (r ? 'Analyse terminée : aucune nouvelle cote.' : 'Aucune cote repérée. Écrivez par exemple « 2 fenêtres 1230 × 1180 mm ».'));
+    }).then(function () { b.disabled = false; b.textContent = lib; });
   });
 
-  /* ---------- Brouillon (champs texte seulement, sur cet appareil) ---------- */
-  var DRAFT_IDS = ['nom', 'prenom', 'telephone', 'email', 'adresse', 'notes', 'acces', 'couleur_ext', 'couleur_code', 'h_pose', 'h_depose', 'materiel', 'frais_annexes'];
-  var DRAFT_CHK = ['sans_ascenseur', 'centre_ville', 'acces_difficile'];
-  var DRAFT_CHIPS = ['type_batiment', 'logement', 'etage', 'type_intervention', 'fournisseur', 'couleur', 'vitrage', 'nb_poseurs'];
-  function saveDraft() {
-    var d = { t: Date.now(), v: {}, k: {}, c: {}, m: { finition: vals('finition'), manutention: vals('manutention') }, o: getOuvrages() };
-    DRAFT_IDS.forEach(function (id) { d.v[id] = $('#' + id).value; });
-    DRAFT_CHK.forEach(function (id) { d.k[id] = $('#' + id).checked; });
-    DRAFT_CHIPS.forEach(function (n) { d.c[n] = val(n); });
-    try { localStorage.setItem(CONFIG.DRAFT_KEY, JSON.stringify(d)); toast('Brouillon enregistré sur cet appareil (sans le mémo ni les photos).'); }
-    catch (e) { toast('Impossible d\'enregistrer le brouillon sur cet appareil.', true); }
+  /* ======================= EXEMPLES ======================= */
+  var EX = [
+    { client: { nom: 'Julie Moreau', telephone: '06 00 00 00 01', email: 'julie@example.test' }, chantier: { adresse: '12 Rue des Lilas 49000 Angers', batiment: 'Maison', logement: 'oui', etage: 0, sans_ascenseur: false, intervention: 'Dépose totale', acces: '' }, notes: '2 fenêtres PVC blanches 1230 × 1180 mm, dépose comprise.', ouv: [{ produit: 'Fenêtre PVC', quantite: 2, largeur_mm: 1230, hauteur_mm: 1180, finition: 'Blanc' }] },
+    { client: { nom: 'Julie Moreau', telephone: '06 00 00 00 01', email: 'julie@example.test' }, chantier: { adresse: '12 Rue des Lilas 49000 Angers', batiment: 'Maison', logement: 'oui', etage: 0, sans_ascenseur: false, intervention: 'Dépose totale', acces: '' }, notes: '2 fenêtres PVC blanches 1450 × 1180 mm, dépose comprise.', ouv: [{ produit: 'Fenêtre PVC', quantite: 2, largeur_mm: 1450, hauteur_mm: 1180, finition: 'Blanc', sur_mesure: true }] }
+  ];
+  $$('[data-ex]').forEach(function (b) { b.addEventListener('click', function () {
+    var x = EX[+b.dataset.ex], keep = S.rdv;
+    S = etatVide(); S.rdv = keep;
+    S.client = Object.assign(S.client, x.client); S.chantier = Object.assign(S.chantier, x.chantier); S.notes = x.notes;
+    S.ouvrages = x.ouv.map(nouvelOuvrage); fiche = null; media = { sig: '', res: null }; $('#ia-res').hidden = true;
+    syncChamps(); adrResolve(); majTout(); toast('Exemple fictif chargé.');
+  }); });
+
+  /* ======================= BROUILLON ======================= */
+  var draftT = null;
+  function saveDraft(silent) {
+    clearTimeout(draftT);
+    var f = function () { try { localStorage.setItem(CFG.DRAFT_KEY, JSON.stringify({ t: Date.now(), s: S })); if (!silent) toast('Brouillon enregistré sur cet appareil (sans le mémo ni les photos).'); } catch (e) { if (!silent) toast('Brouillon impossible sur cet appareil.', true); } };
+    if (silent) draftT = setTimeout(f, 600); else f();
   }
+  $$('[data-draft]').forEach(function (b) { b.addEventListener('click', function () { saveDraft(false); }); });
   function loadDraft() {
-    var d; try { d = JSON.parse(localStorage.getItem(CONFIG.DRAFT_KEY) || 'null'); } catch (e) { d = null; }
-    if (!d || !d.v) return false;
-    DRAFT_IDS.forEach(function (id) { if (d.v[id] !== undefined) $('#' + id).value = d.v[id]; });
-    DRAFT_CHK.forEach(function (id) { $('#' + id).checked = !!d.k[id]; });
-    DRAFT_CHIPS.forEach(function (n) { if (d.c[n]) setChip(n, d.c[n]); });
-    ['finition', 'manutention'].forEach(function (n) {
-      $$('input[name="' + n + '"]').forEach(function (i) { i.checked = (d.m[n] || []).indexOf(i.value) >= 0; });
-      syncChips($('.chips[data-name="' + n + '"]'));
-    });
-    list.innerHTML = '';
-    (d.o && d.o.length ? d.o : [{}]).forEach(function (o) {
-      addRow({ type: o.type, prec: o.precision, l: o.largeur_mm, h: o.hauteur_mm, q: o.quantite, four: o.fournisseur, fin: o.finition, sm: o.sur_mesure });
-    });
-    onCouleur();
-    adrResolve();
+    var d; try { d = JSON.parse(localStorage.getItem(CFG.DRAFT_KEY) || 'null'); } catch (e) {}
+    if (!d || !d.s || d.s.devis) return false;
+    S = Object.assign(etatVide(), d.s); S.valide = false;
     toast('Brouillon du ' + new Date(d.t).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) + ' rechargé.');
     return true;
   }
-  $('#draft-save').addEventListener('click', saveDraft);
-
-  /* ---------- Exemples ---------- */
-  $$('[data-ex]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var x = EXEMPLES[+b.dataset.ex];
-      $('#nom').value = x.nom; $('#prenom').value = x.prenom; $('#telephone').value = x.tel; $('#email').value = x.email;
-      $('#adresse').value = x.adresse; adrSel = null; adrOkP.hidden = true; adrResolve();
-      setChip('type_batiment', x.bat); setChip('logement', x.logement); setChip('etage', x.etage);
-      $('#sans_ascenseur').checked = !!x.sansAsc;
-      setChip('type_intervention', x.interv); setChip('fournisseur', x.four); setChip('couleur', x.couleur); onCouleur();
-      if (!val('vitrage')) setChip('vitrage', OPTIONS.vitrage[0].v);
-      $('#notes').value = x.notes;
-      list.innerHTML = '';
-      x.ouv.forEach(function (o) { addRow(o); });
-      $$('[data-field]').forEach(function (f) { clearErr(f.firstElementChild || f); });
-      dirty = true; updateSummary();
-      toast('Exemple fictif chargé : passez aux étapes suivantes.');
-    });
-  });
-
-  /* ---------- Réinitialisation ---------- */
-  function resetAll() {
-    form.reset();
-    $$('.chips').forEach(syncChips);
-    onCouleur();
-    list.innerHTML = '';
-    addRow();
-    photos.forEach(function (p) { URL.revokeObjectURL(p.url); });
-    photos = [];
-    renderPhotos();
-    clearAudio();
-    adrSel = null; adrOkP.hidden = true;
-    $$('[data-field]').forEach(function (f) { clearErr(f.firstElementChild || f); });
-    dirty = false;
-    clearRdv();
-    $('#done').hidden = true;
-    goStep(0);
+  function reinit() {
+    try { localStorage.removeItem(CFG.DRAFT_KEY); } catch (e) {}
+    S = etatVide(); fiche = null; ficheSig = ''; media = { sig: '', res: null };
+    photos.forEach(function (p) { URL.revokeObjectURL(p.url); }); photos = []; renderPhotos(); $('#audio-del').click();
+    $('#ia-res').hidden = true; $('#devis-res').innerHTML = ''; $('#envoyer').hidden = false; $('#adr-ok').hidden = true;
+    go(0, true);
   }
-  $('#again').addEventListener('click', resetAll);
 
-  window.addEventListener('beforeunload', function (e) {
-    if (dirty && !sending) { e.preventDefault(); e.returnValue = ''; }
-  });
-
-  /* ---------- Pré-remplissage depuis le rappel agenda ---------- */
-  function clearRdv() {
-    RDV = { event_id: '', date: '', titre: '' };
-    $('#rdv').hidden = true;
-    if (window.history && history.replaceState) {
-      var keep = QS.n8n ? '?n8n=' + encodeURIComponent(QS.n8n) : '';
-      history.replaceState(null, '', window.location.pathname + keep);
-    }
-  }
+  /* ======================= RDV AGENDA ======================= */
   function prefill() {
-    var set = function (sel, v) { if (v && !$(sel).value) $(sel).value = v; };
-    set('#nom', (QS.nom || '').toUpperCase());
-    set('#prenom', QS.prenom);
-    set('#telephone', QS.tel);
-    set('#email', (QS.email || '').toLowerCase());
-    set('#adresse', QS.adresse);
-    if (QS.adresse) adrResolve();
-    if (/^[A-Za-z0-9_\-@.]{3,200}$/.test(QS.event_id || '')) {
-      RDV = { event_id: QS.event_id, date: /^\d{4}-\d{2}-\d{2}/.test(QS.rdv_date || '') ? QS.rdv_date.slice(0, 10) : '', titre: QS.titre || '' };
-      var d = RDV.date ? RDV.date.split('-').reverse().join('/') : '';
-      $('#rdv-t').textContent = 'Relevé lié au rendez-vous' + (d ? ' du ' + d : '') + (RDV.titre ? ' · ' + RDV.titre : '');
-      $('#rdv').hidden = false;
-      return true;
+    var nom = [QS.prenom, QS.nom].filter(Boolean).join(' ');
+    if (!nom && !QS.adresse && !QS.event_id) return false;
+    S = etatVide();
+    if (nom) S.client.nom = nom; if (QS.tel) S.client.telephone = QS.tel; if (QS.email) S.client.email = QS.email.toLowerCase(); if (QS.adresse) S.chantier.adresse = QS.adresse;
+    if (/^[\w\-@.]{3,200}$/.test(QS.event_id || '')) {
+      S.rdv = { event_id: QS.event_id, date: /^\d{4}-\d{2}-\d{2}/.test(QS.rdv_date || '') ? QS.rdv_date.slice(0, 10) : '', titre: QS.titre || '' };
+      $('#rdv-t').textContent = 'Relevé lié au rendez-vous' + (S.rdv.date ? ' du ' + S.rdv.date.split('-').reverse().join('/') : '') + (S.rdv.titre ? ' · ' + S.rdv.titre : ''); $('#rdv').hidden = false;
     }
-    return false;
+    return true;
   }
 
-  /* ---------- Init ---------- */
-  addRow();
-  renderPhotos();
-  onCouleur();
+  /* ======================= DÉMARRAGE ======================= */
+  $('#today').textContent = new Date().toLocaleDateString('fr-FR');
+  function pill(ok, t) { var p = $('#api-pill'); p.className = 'pill ' + (ok ? 'on' : 'off'); $('#api-t').textContent = t; }
   if (!prefill()) loadDraft();
-  goStep(0);
-  updateSummary();
+  if (!S.ouvrages.length) S.ouvrages.push(nouvelOuvrage());
+  syncChamps(); go(0, true); adrResolve();
+  if (CFG.N8N) {
+    getJson('am-catalogue').then(function (c) {
+      if (!c || !c.gammes || !c.gammes.length) throw new Error('catalogue vide');
+      CAT = c; catEnLigne = true; pill(true, 'Airtable · n8n connectés');
+      S.ouvrages.forEach(function (o) { if (produits().indexOf(o.produit) < 0) o.produit = produits()[0]; choisirGamme(o); });
+      if (step === 1) renderOuvrages(); majTout();
+    }).catch(function () { pill(false, 'Catalogue hors ligne'); $('#ia-badge').className = 'badge'; $('#ia-badge').textContent = 'IA hors ligne'; });
+  } else { pill(false, 'n8n non configuré'); $('#ia-badge').className = 'badge'; $('#ia-badge').textContent = 'IA hors ligne'; }
+  window.addEventListener('beforeunload', function () { saveDraft(true); });
 })();
 </script>
 </body>
