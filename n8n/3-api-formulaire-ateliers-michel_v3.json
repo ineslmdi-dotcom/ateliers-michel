@@ -781,22 +781,20 @@
   },
   {
    "parameters": {
-    "url": "https://api.openrouteservice.org/geocode/search",
-    "authentication": "genericCredentialType",
-    "genericAuthType": "httpHeaderAuth",
+    "url": "https://data.geopf.fr/geocodage/search",
     "sendQuery": true,
     "queryParameters": {
      "parameters": [
       {
-       "name": "text",
+       "name": "q",
        "value": "={{ $json.adresse }}"
       },
       {
-       "name": "boundary.country",
-       "value": "FR"
+       "name": "index",
+       "value": "address"
       },
       {
-       "name": "size",
+       "name": "limit",
        "value": "1"
       }
      ]
@@ -805,8 +803,8 @@
      "timeout": 10000
     }
    },
-   "id": "3f48a4a1-12a9-544f-9eb6-4a102afa0dbc",
-   "name": "Géocoder l'adresse (ORS)",
+   "id": "7e423c4d-e93a-5ffd-9266-99710cba2fd0",
+   "name": "Géocoder l'adresse (BAN)",
    "type": "n8n-nodes-base.httpRequest",
    "typeVersion": 4.5,
    "position": [
@@ -830,7 +828,7 @@
   },
   {
    "parameters": {
-    "url": "https://api.openrouteservice.org/v2/directions/driving-car",
+    "url": "https://api.heigit.org/openrouteservice/v2/directions/driving-car",
     "authentication": "genericCredentialType",
     "genericAuthType": "httpHeaderAuth",
     "sendQuery": true,
@@ -1257,14 +1255,14 @@
     ],
     [
      {
-      "node": "Géocoder l'adresse (ORS)",
+      "node": "Géocoder l'adresse (BAN)",
       "type": "main",
       "index": 0
      }
     ]
    ]
   },
-  "Géocoder l'adresse (ORS)": {
+  "Géocoder l'adresse (BAN)": {
    "main": [
     [
      {
