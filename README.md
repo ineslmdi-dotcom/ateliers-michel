@@ -29,7 +29,7 @@ Après le déploiement, c'est l'agenda qui déclenche l'action : le commercial n
 
 | Page | Envoie vers |
 |---|---|
-| https://ineslmdi-dotcom.github.io/ateliers-michel/ | L'instance n8n de l'équipe (démo). |
+| https://ineslmdi-dotcom.github.io/ateliers-michel/ | L'instance n8n de l'équipe (ineselmadini.app.n8n.cloud). |
 | https://ineslmdi-dotcom.github.io/ateliers-michel/releve-chantier.html?n8n=https://votre-espace.app.n8n.cloud | Votre propre n8n (installation jury). Utilisé par les rappels agenda. |
 
 Les deux formulaires se pré-remplissent depuis les paramètres d'URL envoyés par le rappel (`nom`, `prenom`, `tel`, `email`, `adresse`, `event_id`, `rdv_date`, `titre`).
