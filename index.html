@@ -49,6 +49,8 @@ h1{font-size:30px;line-height:1.1;margin:6px 0 4px;letter-spacing:-.5px}
 .btn.pri{background:var(--or);border-color:var(--or);color:#fff;font-size:16px}
 .btn.pri:active{background:var(--or-d)}
 .btn.ghost{background:none;border-color:transparent;color:var(--or-d)}
+.btn.outline{border:2px solid var(--or);color:var(--or-d);background:#fff}
+.btn.outline:hover{background:#FFF6EF}
 .btn.danger{color:var(--err);border-color:#F2C9C9}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.w{width:100%}
@@ -173,13 +175,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--or);box-shadow:0 0 0 
         <input class="file-in" type="file" id="in-lib" accept="image/*" multiple tabindex="-1" aria-hidden="true">
         <div class="ph-grid" id="ph-grid" hidden></div>
       </div>
-      <p class="mini" id="media-note">L'IA transcrit le mémo et lit les cotes des croquis quand vous repérez les cotes. Tout ce qu'elle propose reste à vérifier.</p>
+      <p class="mini" id="media-note">Le bouton « Analyser » repère les cotes dans vos notes ; l'IA transcrit aussi le mémo et lit les cotes des croquis. Tout ce qu'elle propose reste à vérifier.</p>
       <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
       <div class="f">
         <label for="notes">Notes de visite ou transcription manuelle</label>
         <textarea id="notes" data-k="notes" maxlength="4000" placeholder="Ex. 2 fenêtres PVC 1230 × 1180 mm"></textarea>
       </div>
-      <button type="button" class="btn ghost" id="cotes" style="padding-left:0">Repérer les cotes dans le texte →</button>
+      <button type="button" class="btn outline w" id="cotes">Analyser les notes, le mémo et les photos</button>
       <div class="ia" id="ia-res" hidden></div>
     </div>
 
