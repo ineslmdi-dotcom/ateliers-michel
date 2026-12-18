@@ -39,9 +39,9 @@ Les deux formulaires se pré-remplissent depuis les paramètres d'URL envoyés p
 | Kit | Contenu |
 |---|---|
 | [v6](https://ineslmdi-dotcom.github.io/ateliers-michel/kit-jury-ateliers-michel-v6.zip) (17/12/2026) | Formulaire en 6 étapes identique à la maquette (prix en direct, fiche n8n, options, création du devis dans Airtable), 3e workflow « API formulaire », nouvelle adresse OpenRouteService (api.heigit.org) et géocodage par la Base Adresse Nationale. |
-| [v5](https://ineslmdi-dotcom.github.io/ateliers-michel/kit-jury-ateliers-michel-v5.zip) (17/12/2026) | Agent V1.2 : mémo vocal transcrit et photos lues par Gemini (ajoutés aux notes, signalés « à vérifier »). Formulaire en 4 étapes (dictée, import audio, repérage des cotes, fournisseur et finition par ouvrage, pose/dépose, brouillon). |
-| [v4](https://ineslmdi-dotcom.github.io/ateliers-michel/kit-jury-ateliers-michel-v4.zip) (15/12/2026) | Agent V1.1 + rappels agenda, formulaire pré-rempli, table `Suivi RDV`. |
-| [v3](https://ineslmdi-dotcom.github.io/ateliers-michel/kit-jury-ateliers-michel-v3.zip) (20/11/2026) | Agent V1 seul. |
+| v5 (retiré) (17/12/2026) | Agent V1.2 : mémo vocal transcrit et photos lues par Gemini (ajoutés aux notes, signalés « à vérifier »). Formulaire en 4 étapes (dictée, import audio, repérage des cotes, fournisseur et finition par ouvrage, pose/dépose, brouillon). |
+| v4 (retiré) (15/12/2026) | Agent V1.1 + rappels agenda, formulaire pré-rempli, table `Suivi RDV`. |
+| v3 (retiré) (20/11/2026) | Agent V1 seul. |
 
 ## Mémo vocal et photos (V1.2)
 
